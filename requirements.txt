@@ -3,3 +3,7 @@ numpy==2.5.5
 matplotlib==3.11.2
 notebook==7.7.0
 ipykernel==7.4.0
+scikit-learn==1.10.0
+scikit-image==0.26.0
+joblib==1.6.0
+pooch==1.9.0

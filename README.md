@@ -73,3 +73,26 @@ veya bir ürünün kesin olarak güvenli olduğunu belirlemeyi amaçlamaz.
 - YuNet hazir egitilmis bir modeldir. Bu asamada yeniden egitilmemistir.
 - Goruntu kalitesi esikleri deneyseldir ve gercek verilerle kalibre edilmelidir.
 
+
+
+## 17 Aralik 2026 - Ozellik Cikarimi ve SVM V1
+
+- Goruntulerden alti sayisal ozellik cikarildi.
+- Parlaklik ve renk doygunlugu icin ortalama ve standart sapma kullanildi.
+- Laplacian varyansi ile keskinlik olculdu.
+- Canny algoritmasi ile kenar yogunlugu hesaplandi.
+- Sekiz kaynak goruntuden 384 etiketli ornek olusturuldu.
+- Veriler kaynak goruntulere gore egitim ve test kumelerine ayrildi.
+- StandardScaler ile ozellikler standardize edildi.
+- SVM algoritmasi ile goruntu kalitesi siniflandirildi.
+- Confusion Matrix, Precision, Recall ve F1 skoru hesaplandi.
+- Test dogrulugu: %100 (96 ornek).
+- Capraz dogrulama ortalama F1: %96.47.
+- F1 standart sapmasi: 0.03054.
+- Harici yuz goruntusu testi: 4/4 basarili.
+- Model Joblib, degerlendirme sonuclari JSON ile kaydedildi.
+
+Sinirlilik: Veri seti az sayida kaynak goruntuden
+uretilmistir. Sonuclar gercek dunya basarisini
+garanti etmez. Model cilt hastaligi tespiti degil,
+fotograf kalitesi siniflandirmasi yapmaktadir.

@@ -1,0 +1,17 @@
+{
+    "model": "SVM V1",
+    "kaynak_goruntu_sayisi": 8,
+    "toplam_ornek": 384,
+    "ozellik_sayisi": 6,
+    "egitim_ornekleri": 288,
+    "test_ornekleri": 96,
+    "test_dogrulugu": 1.0,
+    "capraz_dogrulama_f1": [
+        0.9254988913525498,
+        0.9686274509803923,
+        1.0
+    ],
+    "ortalama_f1": 0.9647087807776473,
+    "standart_sapma": 0.030540910044760235,
+    "sklearn_surumu": "1.10.0"
+}
