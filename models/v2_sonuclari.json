@@ -1,0 +1,189 @@
+{
+    "secilen_model": "Random Forest",
+    "toplam_ornek": 3172,
+    "kaynak_goruntu_sayisi": 80,
+    "egitim_ornekleri": 2412,
+    "test_ornekleri": 760,
+    "algoritma_karsilastirmasi": {
+        "SVM": {
+            "skorlar": [
+                0.9247162955248537,
+                0.9454832134431649,
+                0.9665697294782776,
+                0.9283324799813456,
+                0.863380931188312
+            ],
+            "ortalama_f1": 0.9256965299231907,
+            "standart_sapma": 0.03450586681844336
+        },
+        "Random Forest": {
+            "skorlar": [
+                0.9447656420064907,
+                0.9389887081684112,
+                0.9728257715750006,
+                0.9148794580777411,
+                0.8601051130258094
+            ],
+            "ortalama_f1": 0.9263129385706905,
+            "standart_sapma": 0.037891481028418515
+        },
+        "Logistic Regression": {
+            "skorlar": [
+                0.9391573937180432,
+                0.9585401249107237,
+                0.9709498553519769,
+                0.9012694110171174,
+                0.8153777411007008
+            ],
+            "ortalama_f1": 0.9170589052197125,
+            "standart_sapma": 0.05603862337869153
+        }
+    },
+    "v1_dogruluk": 0.6684210526315789,
+    "v2_dogruluk": 0.8881578947368421,
+    "v1_f1": 0.6802097258358522,
+    "v2_f1": 0.8882522449585416,
+    "sinif_sirasi": [
+        "normal",
+        "bulanik",
+        "karanlik",
+        "asiri_aydinlik"
+    ],
+    "v1_confusion_matrix": [
+        [
+            176,
+            0,
+            0,
+            14
+        ],
+        [
+            78,
+            98,
+            0,
+            14
+        ],
+        [
+            48,
+            10,
+            132,
+            0
+        ],
+        [
+            87,
+            1,
+            0,
+            102
+        ]
+    ],
+    "v2_confusion_matrix": [
+        [
+            152,
+            23,
+            0,
+            15
+        ],
+        [
+            16,
+            165,
+            0,
+            9
+        ],
+        [
+            0,
+            5,
+            185,
+            0
+        ],
+        [
+            17,
+            0,
+            0,
+            173
+        ]
+    ],
+    "egitim_kaynaklari": [
+        "03c674fc092e4864c38a91eed28de626bc95d0b1",
+        "0a691d6eb3b390f2eb898b475accbea4d7924e41",
+        "139c0972f6e8620c29eba50eceeff5e442deb69d",
+        "141302eac770c752a29fbd4458ccef9cd41bba5c",
+        "14d8fed3e11507e857e20b964aea03f7da8f7c24",
+        "16bd225b5d9009ed1546e52dd097ae661a6622c7",
+        "1e24e48ac46d38129ff22d7660a6ba7ee0937709",
+        "28b410bd95b56868f31fb85c955cf19b94f33569",
+        "29d2af7dca80a5ff25108b1bd19eba690a1f2e88",
+        "30c8b273f35819f160dc6da085fa48c00c5982e6",
+        "30e870db8f88190d2cf52409fcc2a5d20958a7a2",
+        "373021b5bf8703d0318e532a5930ab57d94b6a59",
+        "40b6e1abfce811be7b5c76c3f07efc36ff53c805",
+        "410bef3b631587791b8cb1122293acc935bea584",
+        "44d0b335616388fa7fa52e449bf421d268af30ae",
+        "4576809c9f3c95f3a14d0caeb2617718aa3d961a",
+        "4ab8cd3989dc1f6356c50311ccaa368f7d7e131f",
+        "4b3a2ab3a8608f9dcec1f819a17cbf514830a69f",
+        "501fadfc3316f49e9a49b3f585ffc4d60a8654fc",
+        "517079a80a53ff5c37e3ff748314f3b01c0c376b",
+        "51a67913611b5b4e027f0a2c46f3a956b8019d96",
+        "52c54824457aaeee142e6cddb2a3ac1ce5ca5fb7",
+        "5db59f4d770e1628d80a53ef3efca303cfebd1ef",
+        "5e8ba0ae8f45b42f742e23972b206b5c1a10b9d1",
+        "627f6fc7bcdd7dd91ff0681a1425bcf102c157cc",
+        "637341c61417ac7ee0427aa3ae8ad2c12018fd38",
+        "756172af3657d86e6bd7a46bf195381f0962646b",
+        "7787015742f181ebdc226bf0103a1354d63d4ae3",
+        "799e04437e54d0c260d5b888c0d23ee595e3ae5a",
+        "7af29504080fcc17f0360037e0e73f3dcf1890e8",
+        "8c282afb655de4cb3a5a409d7dca78d1047e27e6",
+        "93c46927b34438cad8c65f30a8ee9eafb4a5af7e",
+        "96d76a19a9881d23955cb6de44a3aa67c3ddfbb3",
+        "976cad793082a21a4f75d1890d4f33b03cd1b1b3",
+        "9983b189381ba853ac797e41c2f189fcefa64de1",
+        "9b88714fb96005f15f0af1c3a9eeda0987260ebf",
+        "9ff39130be9347582d92d6cec01c3e5af3891de3",
+        "a7218c4868b833b6623840d5391c33d177ec1d88",
+        "aa350b8f1d9fb01094196e7d0d8eae10c4b3ba3c",
+        "acdb833ea0529441f715f7eb8ac5736d2b18bdbb",
+        "afb9e8c617a8401b7b8f30f40205c129ecdce41d",
+        "b2cb3cacc2d42a8b125a7daa380481cd2ff64728",
+        "b354c237bd3207f940944213e8d0cb8f7f78f0f3",
+        "b38ad6951df12c6b1c1ef745b142c94ac7a717a7",
+        "b464e7c263bb019e7bb75114bf866d66c29c8d27",
+        "ba6283004569594be917ab0ed5fdea2b280adbc5",
+        "be32d0a65c0d5c9e91c5e95e25414693e66f503b",
+        "c18b2eaabd00b4ed5a006323804897b3459040e1",
+        "c3b6b64016a00d96f77df70fafa5540208711c2d",
+        "c834f11aff8346e1fe05b2a9d056fe4a71206271",
+        "db0fe2741fc66bbf05af19043d654dd685368c83",
+        "dbb677a8e0faae2a13f4e5524eb593f66aca2e64",
+        "dbe3557320f80b227a29850bcd2b0c6ecc6f63dc",
+        "dfd8c6b4928de19f078656dedaba5a443425112a",
+        "e1d83a59d758e678ecb6f37a2762db5bff6cd303",
+        "e25af0f0c7f159c1eb384406221c975ace56cc53",
+        "e5ca90f0be8fff4716548b28e39ac0c360f4b660",
+        "e9a8fd852652891077bfefafe724d5c95a92f639",
+        "efd78406eefe7dcc2266aa67e983225671cf55f4",
+        "f80573a3769b02647cda837264efc0408670c5f4",
+        "fd9b33e7d7cb76efe40277c05478e0dfeac5e233"
+    ],
+    "test_kaynaklari": [
+        "192d277988f1e59f31eece3e97084ae2017246eb",
+        "24ec454dcc40942d2516a7037722c223d5349d8e",
+        "2cd3869b2a663ae1f6b437de4c85a57654320d6b",
+        "44f15687cee74bb004adf9bfd023afbd21cade81",
+        "455b94891673a0589b9776f8e242d6716e4f1074",
+        "509326cf8449f8403706edfd23c42f766c9e13f7",
+        "52c0dad933081225830e2364103128c935ddfeaf",
+        "544c799777b4ed6f4d819517dad04c365e033484",
+        "659ea6672cd51e715201307e75e887e1e7f78ca1",
+        "82bd21d933f9f2281dcdbfa988b6fbcd27eb27bb",
+        "83f8924dc2351ceeaf22d09e5af4a234d0c1920f",
+        "909a1352a71863d5ca5fecaa4d161c9a3669abd0",
+        "90faffad34ef1f5e6e28303f02c6afd8c8d04023",
+        "9605d8348870ada0d8fb927dbfd2e7def46c3f55",
+        "9965332383e95c74d3dfc747f7ae78b9dfc69d49",
+        "9bafff53965dfebf8a34c34cd23ea242b4fd0156",
+        "d465130dd49f01df61687785668515bc0bc8cdb9",
+        "ee1d482188975172137ed1f21baa58a438c29cab",
+        "fc9abe93bbcd2beb092212a5cc2d11ecb6098086"
+    ],
+    "sklearn_surumu": "1.10.0"
+}

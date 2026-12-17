@@ -96,3 +96,27 @@ Sinirlilik: Veri seti az sayida kaynak goruntuden
 uretilmistir. Sonuclar gercek dunya basarisini
 garanti etmez. Model cilt hastaligi tespiti degil,
 fotograf kalitesi siniflandirmasi yapmaktadir.
+
+
+## 17 Aralik 2026 - V2 Model Egitimi
+
+- Wikimedia Commons kaynakli 80 farkli goruntu kullanildi.
+- Goruntu kaynaklari ve lisans bilgileri kaydedildi.
+- Data Augmentation ile 3172 ornek olusturuldu.
+- Gaussian Blur ve Motion Blur uygulandi.
+- Dort sinif icin 793'er ornek elde edildi.
+- Kaynak ve fotografci bazli veri ayrimi yapildi.
+- Bes katli capraz dogrulama uygulandi.
+- SVM F1: %92.57
+- Random Forest F1: %92.63
+- Logistic Regression F1: %91.71
+- Random Forest en yuksek ortalama F1 ile secildi.
+- Ayni 760 test orneginde V1 dogrulugu: %66.84
+- V2 dogrulugu: %88.82
+- Dogruluk artisi: 21.97 yuzde puan.
+- Kalitesiz olup normal kabul edilen ornekler 213'ten 33'e dustu.
+- Normal goruntulerde yanlis ret sayisi 14'ten 38'e cikti.
+- Model Joblib, deney sonuclari JSON ile kaydedildi.
+
+Sinirlilik: Kalite etiketleri simulasyonla uretilmistir.
+Gercek kamera goruntuleriyle bagimsiz dogrulama gereklidir.
