@@ -120,3 +120,47 @@ fotograf kalitesi siniflandirmasi yapmaktadir.
 
 Sinirlilik: Kalite etiketleri simulasyonla uretilmistir.
 Gercek kamera goruntuleriyle bagimsiz dogrulama gereklidir.
+
+## Cilt Analizi ve Kozmetik Icerik Analizi
+
+### 18 Aralik 2026 Gelistirmeleri
+
+- Random Forest V2 modelinin analiz modulune entegrasyonu.
+- Yuz tespiti ve otomatik yuz kirpma.
+- Cilt gorunumune ait renk, parlaklik ve doku olcumleri.
+- Tesseract ile urun etiketi okuma.
+- CLAHE ve keskinlestirme ile OCR iyilestirmesi.
+- CER ve WER ile OCR performans degerlendirmesi.
+- 21 kayitlik baslangic INCI veritabani.
+- Icerik isimlerinin normalizasyonu ve eslestirilmesi.
+- Olasi yazim hatalari icin duzeltme onerileri.
+- Kullanici onayli icerik analizi.
+- Kisisel icerik filtreleme sistemi.
+
+### OCR Deney Sonuclari
+
+Tek bir gercek urun etiketi uzerinde:
+
+| Yontem | CER | WER |
+|---|---:|---:|
+| Gri tonlama | %72.76 | %75.38 |
+| CLAHE | %8.95 | %15.38 |
+| Adaptif esikleme | %64.00 | %81.54 |
+| Keskinlestirme | %7.24 | %16.92 |
+
+Bu sonuclar tek bir gelistirme fotografina aittir.
+Bagimsiz urun testleri ve otomatik icerik bolgesi
+tespiti sonraki gelistirme asamalarindadir.
+
+### OCR Kurulumu (macOS)
+
+- brew install tesseract
+- conda activate velora
+- python -m pip install -r requirements.txt
+
+### Sinirlamalar
+
+Cilt analizi tibbi tani niteliginde degildir.
+Icerik analizi urun guvenligi garantisi vermez.
+Kisisel filtreler kullanicinin belirledigi
+iceriklerle eslestirme yapar.

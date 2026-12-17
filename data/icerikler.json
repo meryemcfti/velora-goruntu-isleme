@@ -1,0 +1,114 @@
+{
+    "AQUA": {
+        "islev": "Cozucu",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/1100/aqua/",
+        "alternatif_adlar": [
+            "WATER",
+            "EAU",
+            "AQUA (WATER, EAU)"
+        ]
+    },
+    "GLYCERIN": {
+        "islev": "Nem tutucu",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/5951/glycerin/",
+        "alternatif_adlar": []
+    },
+    "PANTHENOL": {
+        "islev": "Cilt ve sac bakimi",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/10243/panthenol/",
+        "alternatif_adlar": []
+    },
+    "NIACINAMIDE": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/9443/niacinamide/",
+        "alternatif_adlar": []
+    },
+    "SODIUM HYALURONATE": {
+        "islev": "Nem tutucu",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/14809/sodium-hyaluronate/",
+        "alternatif_adlar": []
+    },
+    "SODIUM LAURETH SULFATE": {
+        "islev": "Temizleyici",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/14857/sodium-laureth-sulfate/",
+        "alternatif_adlar": []
+    },
+    "COCAMIDOPROPYL BETAINE": {
+        "islev": "Temizleyici",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/3599/cocamidopropyl-betaine/",
+        "alternatif_adlar": []
+    },
+    "DIMETHICONE": {
+        "islev": "Yumusatici",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/4583/dimethicone/",
+        "alternatif_adlar": []
+    },
+    "SODIUM CHLORIDE": {
+        "islev": "Kivam duzenleyici",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/14677/sodium-chloride/",
+        "alternatif_adlar": []
+    },
+    "CITRIC ACID": {
+        "islev": "pH duzenleyici",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/3374/citric-acid/",
+        "alternatif_adlar": []
+    },
+    "GLYCOLIC ACID": {
+        "islev": "pH duzenleyici ve peeling",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/6139/glycolic-acid/",
+        "alternatif_adlar": []
+    },
+    "SALICYLIC ACID": {
+        "islev": "Keratolitik",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/14076/salicylic-acid/",
+        "alternatif_adlar": []
+    },
+    "PHENOXYETHANOL": {
+        "islev": "Koruyucu",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/11555/phenoxyethanol/",
+        "alternatif_adlar": []
+    },
+    "SODIUM BENZOATE": {
+        "islev": "Koruyucu",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/14561/sodium-benzoate/",
+        "alternatif_adlar": []
+    },
+    "POTASSIUM SORBATE": {
+        "islev": "Koruyucu",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/12776/potassium-sorbate/",
+        "alternatif_adlar": []
+    },
+    "LIMONENE": {
+        "islev": "Koku verici",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/8297/limonene/",
+        "alternatif_adlar": []
+    },
+    "PARFUM": {
+        "islev": "Koku verici",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/10267/parfum/",
+        "alternatif_adlar": [
+            "FRAGRANCE",
+            "PARFUM (FRAGRANCE)"
+        ]
+    },
+    "ZINC OXIDE": {
+        "islev": "UV filtresi",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/17131/zinc-oxide/",
+        "alternatif_adlar": []
+    },
+    "ASCORBIC ACID": {
+        "islev": "Antioksidan",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/1234/ascorbic-acid/",
+        "alternatif_adlar": []
+    },
+    "RETINAL": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://cosmileeurope.eu/inci/detail/13644/retinal/",
+        "alternatif_adlar": []
+    },
+    "RETINOL": {
+        "islev": "Vitamin A turevi",
+        "kaynak": "https://health.ec.europa.eu/publications/revision-scientific-opinion-sccs157616-vitamin-retinol-retinyl-acetate-retinyl-palmitate_en",
+        "alternatif_adlar": []
+    }
+}

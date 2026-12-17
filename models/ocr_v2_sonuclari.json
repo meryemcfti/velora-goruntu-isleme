@@ -1,0 +1,62 @@
+{
+    "test_urun_sayisi": 1,
+    "ilk_yontemler": [
+        {
+            "yontem": "Gri tonlama",
+            "ocr_skoru": 70.66,
+            "cer": 0.7276190476190476,
+            "wer": 0.7538461538461538
+        },
+        {
+            "yontem": "CLAHE",
+            "ocr_skoru": 69.05,
+            "cer": 0.08952380952380952,
+            "wer": 0.15384615384615385
+        },
+        {
+            "yontem": "Adaptif esikleme",
+            "ocr_skoru": 45.74,
+            "cer": 0.64,
+            "wer": 0.8153846153846154
+        },
+        {
+            "yontem": "Keskinlestirme",
+            "ocr_skoru": 70.04,
+            "cer": 0.07238095238095238,
+            "wer": 0.16923076923076924
+        }
+    ],
+    "gelismis_yontemler": [
+        {
+            "yontem": "CLAHE | Aci: 0 | PSM: 6",
+            "cer": 0.9257142857142857,
+            "wer": 3.276923076923077
+        },
+        {
+            "yontem": "CLAHE | Aci: 0 | PSM: 11",
+            "cer": 0.7447619047619047,
+            "wer": 2.123076923076923
+        },
+        {
+            "yontem": "CLAHE | Aci: -2 | PSM: 6",
+            "cer": 0.9295238095238095,
+            "wer": 3.1846153846153844
+        },
+        {
+            "yontem": "CLAHE | Aci: -4 | PSM: 6",
+            "cer": 0.7657142857142857,
+            "wer": 2.3076923076923075
+        },
+        {
+            "yontem": "Keskin | Aci: -2 | PSM: 6",
+            "cer": 1.022857142857143,
+            "wer": 3.5692307692307694
+        },
+        {
+            "yontem": "Keskin | Aci: -2 | PSM: 11",
+            "cer": 0.8438095238095238,
+            "wer": 2.8
+        }
+    ],
+    "not": "Tek urun uzerinde deneysel OCR degerlendirmesi."
+}
