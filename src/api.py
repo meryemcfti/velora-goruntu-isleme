@@ -1,0 +1,208 @@
+from fastapi import FastAPI
+
+app = FastAPI(
+    title="Velora API",
+    description="Cilt gorunumu ve kozmetik icerik analiz sistemi",
+    version="1.0.0"
+)
+
+
+@app.get("/")
+def ana_sayfa():
+    return {
+        "uygulama": "Velora",
+        "surum": "1.0.0",
+        "mesaj": "Velora API aktif!"
+    }
+
+
+@app.get("/saglik")
+def sistem_kontrol():
+    return {
+        "durum": "aktif",
+        "servis": "Velora API"
+    }
+
+
+from io import BytesIO
+from threading import Lock
+
+import cv2
+import numpy as np
+
+from PIL import Image
+from fastapi import File, UploadFile, HTTPException, Form
+from pydantic import BaseModel, Field, StrictBool
+
+from src.cilt_analizi import cilt_analiz
+from src.urun_ocr_v2 import urun_etiketi_oku_v2
+from src.icerik_bolgesi import icerik_bolgesi_tespit_v3
+from src.kisisel_filtre import kisisel_analiz
+
+
+MAX_DOSYA_BOYUTU = 10 * 1024 * 1024
+MAX_PIKSEL = 20_000_000
+
+cilt_kilidi = Lock()
+
+
+def fotograf_yukle(dosya):
+    veri = dosya.file.read(MAX_DOSYA_BOYUTU + 1)
+
+    if not veri:
+        raise HTTPException(
+            status_code=400,
+            detail="Bos dosya gonderildi."
+        )
+
+    if len(veri) > MAX_DOSYA_BOYUTU:
+        raise HTTPException(
+            status_code=413,
+            detail="Fotograf 10 MB sinirini asiyor."
+        )
+
+    try:
+        with Image.open(BytesIO(veri)) as img:
+            if img.format not in ("JPEG", "PNG"):
+                raise HTTPException(
+                    status_code=415,
+                    detail="JPEG veya PNG kullaniniz."
+                )
+
+            if img.width * img.height > MAX_PIKSEL:
+                raise HTTPException(
+                    status_code=413,
+                    detail="Fotograf cozunurlugu cok yuksek."
+                )
+    except (OSError, ValueError, Image.DecompressionBombError):
+        raise HTTPException(
+            status_code=400,
+            detail="Gecersiz fotograf dosyasi."
+        )
+
+    try:
+        goruntu = cv2.imdecode(
+            np.frombuffer(veri, dtype=np.uint8),
+            cv2.IMREAD_COLOR
+        )
+    except cv2.error:
+        goruntu = None
+
+    if goruntu is None:
+        raise HTTPException(
+            status_code=400,
+            detail="Fotograf okunamadi."
+        )
+
+    return goruntu
+
+
+class IcerikIstegi(BaseModel):
+    metin: str = Field(min_length=1, max_length=15000)
+    onaylandi: StrictBool = False
+    filtreler: list[str] = Field(default_factory=list, max_length=100)
+
+
+@app.post("/cilt-analizi", tags=["Analiz"])
+def cilt_analizi_endpoint(dosya: UploadFile = File(...)):
+    goruntu = fotograf_yukle(dosya)
+
+    with cilt_kilidi:
+        sonuc = cilt_analiz(goruntu)
+
+    return sonuc
+
+
+@app.post("/ocr", tags=["Analiz"])
+def ocr_endpoint(
+    dosya: UploadFile = File(...),
+    x1: int | None = Form(None),
+    y1: int | None = Form(None),
+    x2: int | None = Form(None),
+    y2: int | None = Form(None)
+):
+    goruntu = fotograf_yukle(dosya)
+
+    koordinatlar = [x1, y1, x2, y2]
+    roi = None
+
+    if any(k is not None for k in koordinatlar):
+        if any(k is None for k in koordinatlar):
+            raise HTTPException(
+                status_code=400,
+                detail="Tum kirpma koordinatlarini giriniz."
+            )
+
+        h, w = goruntu.shape[:2]
+
+        if not (
+            0 <= x1 < x2 <= w
+            and 0 <= y1 < y2 <= h
+            and x2 - x1 >= 32
+            and y2 - y1 >= 32
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="Gecersiz kirpma bolgesi."
+            )
+
+        roi = (x1, y1, x2, y2)
+
+    roi_kaynagi = "manuel" if roi is not None else "bulunamadi"
+
+    if roi is None:
+        try:
+            roi = icerik_bolgesi_tespit_v3(goruntu)
+        except (RuntimeError, cv2.error):
+            roi = None
+
+        if roi is not None:
+            roi_kaynagi = "otomatik_oneri"
+
+    sonuc = urun_etiketi_oku_v2(goruntu, roi=roi)
+
+    sonuc["roi"] = [int(k) for k in roi] if roi is not None else None
+    sonuc["roi_kaynagi"] = roi_kaynagi
+    sonuc["bolge_onayi_gerekli"] = True
+
+    if roi_kaynagi == "bulunamadi":
+        sonuc["bolge_uyarisi"] = "Icerik bolgesi bulunamadi. Tam fotograf kullanildi."
+    else:
+        sonuc["bolge_uyarisi"] = "Icerik listesinin tamamini kontrol ediniz."
+
+    secilen = next(
+        (
+            aday for aday in sonuc.get("adaylar", [])
+            if aday.get("metin") == sonuc.get("metin")
+        ),
+        {}
+    )
+
+    skor = float(secilen.get("ocr_skoru", 0))
+
+    sonuc["ocr_skoru"] = skor
+    sonuc["dusuk_guven"] = skor < 65
+    sonuc["roi_kullanildi"] = roi is not None
+    sonuc["onay_gerekli"] = True
+
+    if sonuc["dusuk_guven"]:
+        sonuc["guven_uyarisi"] = (
+            "Okuma guveni dusuk. Icerikleri kontrol edin "
+            "ve gerekirse yeni fotograf cekin."
+        )
+    else:
+        sonuc["guven_uyarisi"] = (
+            "Icerik listesini urun etiketiyle karsilastirip "
+            "dogrulayiniz."
+        )
+
+    return sonuc
+
+
+@app.post("/icerik-analizi", tags=["Analiz"])
+def icerik_analizi_endpoint(istek: IcerikIstegi):
+    return kisisel_analiz(
+        istek.metin,
+        filtreler=istek.filtreler,
+        onaylandi=istek.onaylandi
+    )
