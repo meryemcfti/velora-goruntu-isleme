@@ -1,4 +1,14 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
+from sqlalchemy.orm import Session
+from src.database import get_db
+from src.auth import aktif_kullanici
+from src.models import Kullanici
+from src.analiz_kayit import (
+    router as gecmis_router,
+    kullanici_filtreleri,
+    cilt_kaydet,
+    kozmetik_kaydet
+)
 
 app = FastAPI(
     title="Velora API",
@@ -104,16 +114,24 @@ class IcerikIstegi(BaseModel):
 
 
 @app.post("/cilt-analizi", tags=["Analiz"])
-def cilt_analizi_endpoint(dosya: UploadFile = File(...)):
+def cilt_analizi_endpoint(
+    dosya: UploadFile = File(...),
+    kullanici: Kullanici = Depends(aktif_kullanici),
+    db: Session = Depends(get_db)
+):
     goruntu = fotograf_yukle(dosya)
 
     with cilt_kilidi:
         sonuc = cilt_analiz(goruntu)
 
+    sonuc["kayit_id"] = cilt_kaydet(
+        db, kullanici.id, sonuc
+    )
+
     return sonuc
 
 
-@app.post("/ocr", tags=["Analiz"])
+@app.post("/ocr", tags=["Analiz"], dependencies=[Depends(aktif_kullanici)])
 def ocr_endpoint(
     dosya: UploadFile = File(...),
     x1: int | None = Form(None),
@@ -200,9 +218,42 @@ def ocr_endpoint(
 
 
 @app.post("/icerik-analizi", tags=["Analiz"])
-def icerik_analizi_endpoint(istek: IcerikIstegi):
-    return kisisel_analiz(
+def icerik_analizi_endpoint(
+    istek: IcerikIstegi,
+    kullanici: Kullanici = Depends(aktif_kullanici),
+    db: Session = Depends(get_db)
+):
+    filtreler = sorted(set(
+        kullanici_filtreleri(db, kullanici.id)
+        + istek.filtreler
+    ))
+
+    sonuc = kisisel_analiz(
         istek.metin,
-        filtreler=istek.filtreler,
+        filtreler=filtreler,
         onaylandi=istek.onaylandi
     )
+
+    sonuc["kayit_id"] = kozmetik_kaydet(
+        db,
+        kullanici.id,
+        istek.metin,
+        sonuc,
+        filtreler,
+        istek.onaylandi
+    )
+
+    return sonuc
+
+
+# Kullanici kimlik dogrulama sistemi
+from src.auth import router as auth_router
+app.include_router(auth_router)
+
+
+# Profil ve kisisel filtre sistemi
+from src.profil import router as profil_router
+app.include_router(profil_router)
+
+
+app.include_router(gecmis_router)

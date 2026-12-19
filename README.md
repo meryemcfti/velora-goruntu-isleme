@@ -135,3 +135,38 @@ kesin olarak güvenli veya zararlı olduğunu garanti etmez.
 
 Makine öğrenmesi modellerinin gerçek dünya koşullarındaki
 performansına yönelik doğrulama çalışmaları devam etmektedir.
+
+## Kullanici yonetimi ve analiz kayitlari
+
+- Argon2id ile guvenli sifre hashleme
+- JWT tabanli kimlik dogrulama
+- Kullanici kayit ve giris sistemi
+- Cilt profili olusturma ve guncelleme
+- Kisisel kozmetik icerik filtreleri
+- Cilt ve kozmetik analiz gecmisi
+- PostgreSQL veri kaliciligi
+- Kullanici bazli veri izolasyonu
+- Onaylanan kozmetik analizlerinin kaydedilmesi
+
+### Guvenlik
+
+JWT gizli anahtari .env dosyasinda saklanir.
+Kurulumda .env.example dosyasindaki JWT ayarlari
+tamamlanmali ve benzersiz bir gizli anahtar uretilmelidir.
+
+### Test sonuclari
+
+- Guvenlik ve API testleri: 13/13
+- CRUD testleri: 4/4
+- Veri butunlugu testleri: 7/7
+- Veri kaliciligi testleri: 4/4
+- Toplam: 28/28 basarili
+
+### Test komutlari
+
+```bash
+python -m unittest discover -s tests -v
+python -m tests.test_database
+python -m tests.test_constraints
+python -m tests.test_persistence
+```
