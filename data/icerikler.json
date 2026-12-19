@@ -110,5 +110,13 @@
         "islev": "Vitamin A turevi",
         "kaynak": "https://health.ec.europa.eu/publications/revision-scientific-opinion-sccs157616-vitamin-retinol-retinyl-acetate-retinyl-palmitate_en",
         "alternatif_adlar": []
+    },
+    "ALCOHOL DENAT.": {
+        "islev": "Cozucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [
+            "ALCOHOL DENAT",
+            "DENATURED ALCOHOL"
+        ]
     }
 }

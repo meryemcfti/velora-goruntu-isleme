@@ -234,6 +234,8 @@ def icerik_analizi_endpoint(
         onaylandi=istek.onaylandi
     )
 
+    sonuc["uygulanan_filtreler"] = filtreler
+
     sonuc["kayit_id"] = kozmetik_kaydet(
         db,
         kullanici.id,

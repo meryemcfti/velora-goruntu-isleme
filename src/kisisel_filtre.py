@@ -32,7 +32,7 @@ def kisisel_analiz(metin, filtreler=None, onaylandi=False):
             alternatifler[normalize(ad)] = normalize(inci)
 
     def standart_ad(ad):
-        ad = normalize(ad)
+        ad = normalize(ad).rstrip(".").strip()
         return alternatifler.get(ad, ad)
 
     secilenler = {
