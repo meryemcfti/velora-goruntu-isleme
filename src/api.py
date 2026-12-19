@@ -263,3 +263,7 @@ app.include_router(gecmis_router)
 
 from src.inci_sozluk import router as inci_router
 app.include_router(inci_router)
+
+
+from src.bakim_asistani import router as bakim_router
+app.include_router(bakim_router)
