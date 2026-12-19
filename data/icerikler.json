@@ -118,5 +118,473 @@
             "ALCOHOL DENAT",
             "DENATURED ALCOHOL"
         ]
+    },
+    "HYALURONIC ACID": {
+        "islev": "Nem tutucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "PROPYLENE GLYCOL": {
+        "islev": "Nem tutucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "BUTYLENE GLYCOL": {
+        "islev": "Nem tutucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "PENTYLENE GLYCOL": {
+        "islev": "Nem tutucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "SORBITOL": {
+        "islev": "Nem tutucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "UREA": {
+        "islev": "Nem tutucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "BETAINE": {
+        "islev": "Nem tutucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "SODIUM PCA": {
+        "islev": "Nem tutucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "TREHALOSE": {
+        "islev": "Nem tutucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "XYLITOL": {
+        "islev": "Nem tutucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "PROPANEDIOL": {
+        "islev": "Nem tutucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "SODIUM LACTATE": {
+        "islev": "Nem tutucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "SQUALANE": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "SQUALENE": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "CAPRYLIC/CAPRIC TRIGLYCERIDE": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "ISOPROPYL MYRISTATE": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "ETHYLHEXYL PALMITATE": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "C12-15 ALKYL BENZOATE": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "COCO-CAPRYLATE/CAPRATE": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "CETYL ALCOHOL": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "CETEARYL ALCOHOL": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "STEARYL ALCOHOL": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "BEHENYL ALCOHOL": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "BUTYROSPERMUM PARKII BUTTER": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "SIMMONDSIA CHINENSIS SEED OIL": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "ARGANIA SPINOSA KERNEL OIL": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "HELIANTHUS ANNUUS SEED OIL": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "COCOS NUCIFERA OIL": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "PETROLATUM": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "PARAFFINUM LIQUIDUM": {
+        "islev": "Yumusatici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "ALLANTOIN": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "CERAMIDE NP": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "CERAMIDE AP": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "CERAMIDE EOP": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "CHOLESTEROL": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "MADECASSOSIDE": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "ASIATICOSIDE": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "AZELAIC ACID": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "TRANEXAMIC ACID": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "ALPHA-ARBUTIN": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "BAKUCHIOL": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "ALOE BARBADENSIS LEAF JUICE": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "CENTELLA ASIATICA EXTRACT": {
+        "islev": "Cilt bakimi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "TOCOPHEROL": {
+        "islev": "Antioksidan",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "TOCOPHERYL ACETATE": {
+        "islev": "Antioksidan",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "FERULIC ACID": {
+        "islev": "Antioksidan",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "RESVERATROL": {
+        "islev": "Antioksidan",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "ASCORBYL GLUCOSIDE": {
+        "islev": "Antioksidan",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "SODIUM ASCORBYL PHOSPHATE": {
+        "islev": "Antioksidan",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "BENZYL ALCOHOL": {
+        "islev": "Koruyucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "BENZOIC ACID": {
+        "islev": "Koruyucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "SORBIC ACID": {
+        "islev": "Koruyucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "DEHYDROACETIC ACID": {
+        "islev": "Koruyucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "METHYLPARABEN": {
+        "islev": "Koruyucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "PROPYLPARABEN": {
+        "islev": "Koruyucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "SODIUM LAURYL SULFATE": {
+        "islev": "Temizleyici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "DECYL GLUCOSIDE": {
+        "islev": "Temizleyici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "COCO-GLUCOSIDE": {
+        "islev": "Temizleyici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "LAURYL GLUCOSIDE": {
+        "islev": "Temizleyici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "SODIUM COCOYL ISETHIONATE": {
+        "islev": "Temizleyici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "SODIUM LAUROYL SARCOSINATE": {
+        "islev": "Temizleyici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "GLYCERYL STEARATE": {
+        "islev": "Emulgator",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "PEG-100 STEARATE": {
+        "islev": "Emulgator",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "POLYSORBATE 20": {
+        "islev": "Emulgator",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "POLYSORBATE 80": {
+        "islev": "Emulgator",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "SORBITAN STEARATE": {
+        "islev": "Emulgator",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "XANTHAN GUM": {
+        "islev": "Kivam duzenleyici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "CARBOMER": {
+        "islev": "Kivam duzenleyici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "HYDROXYETHYLCELLULOSE": {
+        "islev": "Kivam duzenleyici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER": {
+        "islev": "Kivam duzenleyici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "TITANIUM DIOXIDE": {
+        "islev": "UV filtresi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "OCTOCRYLENE": {
+        "islev": "UV filtresi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "ETHYLHEXYL METHOXYCINNAMATE": {
+        "islev": "UV filtresi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "BUTYL METHOXYDIBENZOYLMETHANE": {
+        "islev": "UV filtresi",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "LINALOOL": {
+        "islev": "Koku verici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "GERANIOL": {
+        "islev": "Koku verici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "CITRONELLOL": {
+        "islev": "Koku verici",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
+    },
+    "ALCOHOL": {
+        "islev": "Cozucu",
+        "kaynak": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "alternatif_adlar": [],
+        "kaynak_dogrulandi": false
     }
 }

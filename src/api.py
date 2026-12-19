@@ -259,3 +259,7 @@ app.include_router(profil_router)
 
 
 app.include_router(gecmis_router)
+
+
+from src.inci_sozluk import router as inci_router
+app.include_router(inci_router)
