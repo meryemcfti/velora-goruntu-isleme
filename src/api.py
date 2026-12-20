@@ -276,3 +276,13 @@ app.include_router(rutin_router)
 from src.barkod import router as barkod_router
 
 app.include_router(barkod_router)
+
+# Kisisel urun koleksiyonu
+from src.urun_koleksiyonu import router as urun_router
+
+app.include_router(urun_router)
+
+# Paylasilabilir urun listeleri
+from src.urun_listeleri import router as liste_router
+
+app.include_router(liste_router)

@@ -313,3 +313,55 @@ class DemoOdeme(Base):
     odeme_tarihi: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+
+# 14. Paylasilabilir urun listeleri
+class UrunListesi(Base):
+    __tablename__ = "urun_listeleri"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    kullanici_id: Mapped[int] = mapped_column(
+        ForeignKey("kullanicilar.id", ondelete="CASCADE"),
+        index=True
+    )
+
+    liste_adi: Mapped[str] = mapped_column(String(150))
+
+    aciklama: Mapped[str | None] = mapped_column(Text)
+
+    paylasim_anahtari: Mapped[str | None] = mapped_column(
+        String(100), unique=True, index=True
+    )
+
+    paylasim_aktif: Mapped[bool] = mapped_column(
+        Boolean, default=False
+    )
+
+    olusturulma_tarihi: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
+# 15. Listelerde bulunan urunler
+class UrunListeAdimi(Base):
+    __tablename__ = "urun_liste_adimlari"
+
+    __table_args__ = (
+        UniqueConstraint("liste_id", "urun_id"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    liste_id: Mapped[int] = mapped_column(
+        ForeignKey("urun_listeleri.id", ondelete="CASCADE"),
+        index=True
+    )
+
+    urun_id: Mapped[int] = mapped_column(
+        ForeignKey("urunler.id", ondelete="CASCADE")
+    )
+
+    eklenme_tarihi: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
