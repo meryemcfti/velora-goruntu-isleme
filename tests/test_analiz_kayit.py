@@ -75,7 +75,19 @@ class AnalizKayitTestleri(unittest.TestCase):
                     return_value={
                         "basarili": True,
                         "kalite": {"test": True},
-                        "gorunum": {"test": True}
+                        "yontem": "bolgesel_cilt_analizi_v2",
+                        "bolge_sayisi": 7,
+                        "eksik_bolgeler": [],
+                        "gorunum": {
+                            ad: {
+                                "durum": "tamamlandi"
+                            }
+                            for ad in [
+                                "alin", "burun", "cene",
+                                "sol_yanak", "sag_yanak",
+                                "sol_goz_alti", "sag_goz_alti"
+                            ]
+                        }
                     }
                 ):
                     r = client.post(
@@ -86,11 +98,48 @@ class AnalizKayitTestleri(unittest.TestCase):
 
                 self.assertEqual(r.status_code, 200, r.text)
                 self.assertIsNotNone(r.json()["kayit_id"])
-                print("OK - Cilt analizi kaydedildi")
+                kayit_id = r.json()["kayit_id"]
+                beklenen_gorunum = r.json()["gorunum"]
+
+                self.assertEqual(r.json()["bolge_sayisi"], 7)
+                self.assertEqual(r.json()["eksik_bolgeler"], [])
+                self.assertEqual(len(beklenen_gorunum), 7)
+
+                print("OK - Yedi bolgeli cilt analizi kaydedildi")
 
                 r = client.get("/gecmis/cilt", headers=h1)
                 self.assertEqual(r.status_code, 200, r.text)
                 self.assertEqual(len(r.json()), 1)
+
+                kayit = r.json()[0]
+
+                self.assertEqual(kayit["id"], kayit_id)
+                self.assertEqual(kayit["model_surumu"], "V3")
+                self.assertEqual(kayit["gorunum"], beklenen_gorunum)
+
+                print("OK - V3 kaydi ve bolgesel JSON dogrulandi")
+
+                with patch("src.api.fotograf_yukle"), patch(
+                    "src.api.cilt_analiz",
+                    return_value={
+                        "basarili": False,
+                        "mesaj": "Test kalite reddi"
+                    }
+                ):
+                    r = client.post(
+                        "/cilt-analizi",
+                        files={"dosya": ("test.jpg", b"test", "image/jpeg")},
+                        headers=h1
+                    )
+
+                self.assertEqual(r.status_code, 200)
+                self.assertIsNone(r.json()["kayit_id"])
+
+                r = client.get("/gecmis/cilt", headers=h1)
+                self.assertEqual(r.status_code, 200)
+                self.assertEqual(len(r.json()), 1)
+
+                print("OK - Basarisiz cilt analizi kaydedilmedi")
 
                 r = client.get("/gecmis/cilt", headers=h2)
                 self.assertEqual(r.status_code, 200, r.text)

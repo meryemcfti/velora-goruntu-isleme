@@ -4,7 +4,8 @@ from sqlalchemy.orm import Session
 
 from src.database import get_db
 from src.auth import aktif_kullanici
-from src.models import Kullanici, CiltProfili, KisiselFiltre
+from src.models import Kullanici, CiltProfili, KisiselFiltre, CiltAnalizi
+from src.gorsel_bakim import gorsel_oneri_olustur
 
 router = APIRouter(
     prefix="/bakim",
@@ -32,7 +33,10 @@ def bakim_onerisi_olustur(
     cilt_tipi=None,
     hassasiyet=None,
     hedefler=None,
-    filtreler=None
+    filtreler=None,
+    gorunum=None,
+    analiz_id=None,
+    analiz_tarihi=None
 ):
     hedefler = list(dict.fromkeys(hedefler or []))
     filtreler = list(dict.fromkeys(filtreler or []))
@@ -106,7 +110,16 @@ def bakim_onerisi_olustur(
 
     return {
         "basarili": True,
-        "yontem": "kural_tabanli_v1",
+        "yontem": "kural_tabanli_v2",
+        "gorsel_oneriler": gorsel_oneri_olustur(gorunum),
+        "gorsel_analiz_mevcut": analiz_id is not None,
+        "gorsel_analiz_id": analiz_id,
+        "gorsel_analiz_tarihi": analiz_tarihi,
+        "gorsel_analiz_mesaji": (
+            "Son başarılı bölgesel cilt analiziniz değerlendirildi."
+            if analiz_id is not None
+            else "Görsel öneriler için cilt analizi yapabilirsiniz."
+        ),
         "profil_tamamlandi": profil_tamamlandi,
         "cilt_tipi": cilt_tipi or "Bilinmiyor",
         "hassasiyet": hassasiyet or "Bilinmiyor",
@@ -121,7 +134,7 @@ def bakim_onerisi_olustur(
             else "Daha kişisel öneriler için cilt profilinizi tamamlayın."
         ),
         "uyari": (
-            "Öneriler beyan ettiğiniz bilgilere dayanır. "
+            "Öneriler beyan ettiğiniz bilgilere ve varsa deneysel görüntü analizi bulgularına dayanır. "
             "Tıbbi teşhis veya tedavi niteliği taşımaz. "
             "Ürünlerin kişisel filtrelerinize uygunluğu "
             "içerik analiziyle ayrıca kontrol edilmelidir."
@@ -146,9 +159,27 @@ def bakim_onerilerini_getir(
         ).order_by(KisiselFiltre.id)
     ).all()
 
+    son_analiz = db.scalar(
+        select(CiltAnalizi).where(
+            CiltAnalizi.kullanici_id == kullanici.id,
+            CiltAnalizi.basarili.is_(True),
+            CiltAnalizi.model_surumu == "V3"
+        ).order_by(
+            CiltAnalizi.analiz_tarihi.desc(),
+            CiltAnalizi.id.desc()
+        ).limit(1)
+    )
+
     return bakim_onerisi_olustur(
         cilt_tipi=profil.cilt_tipi if profil else None,
         hassasiyet=profil.hassasiyet if profil else None,
         hedefler=profil.cilt_hedefleri if profil else [],
-        filtreler=[f.icerik_adi for f in filtreler]
+        filtreler=[f.icerik_adi for f in filtreler],
+        gorunum=son_analiz.gorunum_sonucu if son_analiz else None,
+        analiz_id=son_analiz.id if son_analiz else None,
+        analiz_tarihi=(
+            son_analiz.analiz_tarihi.isoformat()
+            if son_analiz and son_analiz.analiz_tarihi
+            else None
+        )
     )

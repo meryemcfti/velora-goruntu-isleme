@@ -12,7 +12,7 @@ yuz_modeli = cv2.FaceDetectorYN.create(
     str(model_yolu), "", (320, 320), 0.85, 0.3, 5000
 )
 
-def yuz_tespit(goruntu):
+def yuz_tespit_detayli(goruntu):
 
     if (
         not isinstance(goruntu, np.ndarray)
@@ -65,9 +65,36 @@ def yuz_tespit(goruntu):
         y2 = min(yukseklik, int((y + h - ust) / oran))
 
         if x2 > x1 and y2 > y1:
-            sonuc.append((x1, y1, x2 - x1, y2 - y1))
+            noktalar = {}
+
+            adlar = [
+                "sag_goz",
+                "sol_goz",
+                "burun",
+                "sag_agiz",
+                "sol_agiz"
+            ]
+
+            for i, ad in enumerate(adlar):
+                px = (float(yuz[4 + i * 2]) - sol) / oran
+                py = (float(yuz[5 + i * 2]) - ust) / oran
+
+                noktalar[ad] = (px, py)
+
+            sonuc.append({
+                "kutu": (x1, y1, x2 - x1, y2 - y1),
+                "noktalar": noktalar,
+                "tespit_skoru": float(yuz[14])
+            })
 
     return sonuc
+
+
+def yuz_tespit(goruntu):
+    return [
+        yuz["kutu"]
+        for yuz in yuz_tespit_detayli(goruntu)
+    ]
 
 
 def yuz_kirp(goruntu):

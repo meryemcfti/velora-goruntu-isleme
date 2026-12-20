@@ -267,3 +267,12 @@ app.include_router(inci_router)
 
 from src.bakim_asistani import router as bakim_router
 app.include_router(bakim_router)
+
+
+from src.rutin import router as rutin_router
+app.include_router(rutin_router)
+
+
+from src.barkod import router as barkod_router
+
+app.include_router(barkod_router)
