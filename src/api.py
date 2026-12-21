@@ -1,3 +1,4 @@
+from src.cilt_gelisimi import router as gelisim_router
 from fastapi import FastAPI, Depends
 from sqlalchemy.orm import Session
 from src.database import get_db
@@ -259,6 +260,7 @@ app.include_router(profil_router)
 
 
 app.include_router(gecmis_router)
+app.include_router(gelisim_router)
 
 
 from src.inci_sozluk import router as inci_router
