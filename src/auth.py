@@ -156,16 +156,12 @@ def profil(
     kullanici: Kullanici = Depends(aktif_kullanici),
     db: Session = Depends(get_db)
 ):
-    uyelik = db.scalar(
-        select(Uyelik).where(
-            Uyelik.kullanici_id == kullanici.id
-        )
-    )
+    from src.urun_koleksiyonu import premium_mu
 
     return {
         "id": kullanici.id,
         "ad": kullanici.ad,
         "email": kullanici.email,
         "aktif": kullanici.aktif,
-        "paket": uyelik.paket if uyelik else "free"
+        "paket": "premium" if premium_mu(db, kullanici.id) else "free"
     }

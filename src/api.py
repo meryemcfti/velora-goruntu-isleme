@@ -288,3 +288,7 @@ app.include_router(urun_router)
 from src.urun_listeleri import router as liste_router
 
 app.include_router(liste_router)
+
+
+from src.uyelik import router as uyelik_router
+app.include_router(uyelik_router)
