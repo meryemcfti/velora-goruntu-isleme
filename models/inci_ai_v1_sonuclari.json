@@ -1,0 +1,12 @@
+{
+  "egitim_aday_cifti": 35366,
+  "test_aday_cifti": 9006,
+  "test_sorgusu": 1190,
+  "aday_kapsami": 0.9974789915966387,
+  "klasik_top1": 0.9882352941176471,
+  "ai_top1": 0.9857142857142858,
+  "ai_oneri_kapsami": 0.9453781512605042,
+  "ai_oneri_dogrulugu": 0.9911111111111112,
+  "sure_saniye": 20.96,
+  "veri_turu": "Sentetik OCR hatalari"
+}

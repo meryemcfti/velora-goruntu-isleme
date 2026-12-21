@@ -12,7 +12,7 @@ def test_persistence():
     email = f"test-{uuid4().hex}@example.invalid"
 
     try:
-        # 1. Oturum: Kalici kayit
+
         with SessionLocal() as db:
 
             kullanici = Kullanici(
@@ -26,7 +26,7 @@ def test_persistence():
 
             print("[BASARILI] Kayit commit ile saklandi.")
 
-        # 2. Oturum: Kaydi yeniden okuma
+
         with SessionLocal() as db:
 
             kullanici = db.execute(
@@ -44,7 +44,7 @@ def test_persistence():
 
             print("[BASARILI] Test kaydi silindi.")
 
-        # 3. Oturum: Silme islemini dogrulama
+
         with SessionLocal() as db:
 
             kullanici = db.execute(
@@ -60,7 +60,7 @@ def test_persistence():
         print("\nKALICILIK TESTLERI: 4/4 BASARILI")
 
     finally:
-        # Hata durumunda test kaydini temizle
+
         with SessionLocal() as db:
 
             kullanici = db.execute(

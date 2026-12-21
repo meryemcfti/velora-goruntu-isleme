@@ -1,5 +1,5 @@
 
-from datetime import datetime
+from datetime import datetime, date
 from decimal import Decimal
 
 from sqlalchemy import (
@@ -8,6 +8,7 @@ from sqlalchemy import (
     Integer,
     Boolean,
     DateTime,
+    Date,
     ForeignKey,
     UniqueConstraint,
     CheckConstraint,
@@ -20,7 +21,6 @@ from sqlalchemy.orm import Mapped, mapped_column
 from src.database import Base
 
 
-# 1. Kullanicilar
 class Kullanici(Base):
     __tablename__ = "kullanicilar"
 
@@ -38,7 +38,6 @@ class Kullanici(Base):
     )
 
 
-# 2. Cilt profilleri
 class CiltProfili(Base):
     __tablename__ = "cilt_profilleri"
 
@@ -58,7 +57,6 @@ class CiltProfili(Base):
     )
 
 
-# 3. Kisisel filtreler
 class KisiselFiltre(Base):
     __tablename__ = "kisisel_filtreler"
     __table_args__ = (
@@ -77,7 +75,6 @@ class KisiselFiltre(Base):
     )
 
 
-# 4. Kozmetik urunler
 class Urun(Base):
     __tablename__ = "urunler"
 
@@ -94,7 +91,6 @@ class Urun(Base):
     )
 
 
-# 5. Kullanicinin urun koleksiyonu
 class KullaniciUrunu(Base):
     __tablename__ = "kullanici_urunleri"
     __table_args__ = (
@@ -116,7 +112,6 @@ class KullaniciUrunu(Base):
     )
 
 
-# 6. Cilt analizi gecmisi
 class CiltAnalizi(Base):
     __tablename__ = "cilt_analizleri"
 
@@ -134,7 +129,6 @@ class CiltAnalizi(Base):
     )
 
 
-# 7. Kozmetik icerik analizi gecmisi
 class KozmetikAnalizi(Base):
     __tablename__ = "kozmetik_analizleri"
 
@@ -157,7 +151,6 @@ class KozmetikAnalizi(Base):
     )
 
 
-# 8. Bakim rutinleri
 class BakimRutini(Base):
     __tablename__ = "bakim_rutinleri"
     __table_args__ = (
@@ -180,7 +173,6 @@ class BakimRutini(Base):
     )
 
 
-# 9. Bakim rutini adimlari
 class RutinAdimi(Base):
     __tablename__ = "rutin_adimlari"
     __table_args__ = (
@@ -201,7 +193,6 @@ class RutinAdimi(Base):
     aciklama: Mapped[str | None] = mapped_column(Text)
 
 
-# 10. Hatirlatmalar
 class Hatirlatma(Base):
     __tablename__ = "hatirlatmalar"
     __table_args__ = (
@@ -226,7 +217,6 @@ class Hatirlatma(Base):
     aktif: Mapped[bool] = mapped_column(Boolean, default=True)
 
 
-# 11. Free ve Premium uyelikler
 class Uyelik(Base):
     __tablename__ = "uyelikler"
     __table_args__ = (
@@ -259,7 +249,6 @@ class Uyelik(Base):
     )
 
 
-# 12. Kullanim kayitlari
 class KullanimKaydi(Base):
     __tablename__ = "kullanim_kayitlari"
     __table_args__ = (
@@ -282,7 +271,6 @@ class KullanimKaydi(Base):
     )
 
 
-# 13. Demo odemeler
 class DemoOdeme(Base):
     __tablename__ = "demo_odemeler"
     __table_args__ = (
@@ -315,7 +303,6 @@ class DemoOdeme(Base):
     )
 
 
-# 14. Paylasilabilir urun listeleri
 class UrunListesi(Base):
     __tablename__ = "urun_listeleri"
 
@@ -343,7 +330,6 @@ class UrunListesi(Base):
     )
 
 
-# 15. Listelerde bulunan urunler
 class UrunListeAdimi(Base):
     __tablename__ = "urun_liste_adimlari"
 
@@ -364,4 +350,60 @@ class UrunListeAdimi(Base):
 
     eklenme_tarihi: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
+    )
+
+
+class BakimTamamlanmaKaydi(Base):
+
+    __tablename__ = "bakim_tamamlanma_kayitlari"
+
+    __table_args__ = (
+        UniqueConstraint(
+            "rutin_id", "bakim_tarihi",
+            name="uq_rutin_bakim_tarihi"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    rutin_id: Mapped[int] = mapped_column(
+        ForeignKey("bakim_rutinleri.id", ondelete="CASCADE"),
+        index=True
+    )
+
+    bakim_tarihi: Mapped[date] = mapped_column(
+        Date, index=True
+    )
+
+    tamamlandi: Mapped[bool] = mapped_column(
+        Boolean, default=False
+    )
+
+    tamamlanma_zamani: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+
+class KozmetikKatalogu(Base):
+    __tablename__ = "kozmetik_katalogu"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    barkod: Mapped[str] = mapped_column(
+        String(50), unique=True, index=True
+    )
+
+    urun_adi: Mapped[str] = mapped_column(String(255))
+    marka: Mapped[str | None] = mapped_column(String(150))
+    kategori: Mapped[str | None] = mapped_column(String(100))
+    kategoriler: Mapped[list | None] = mapped_column(JSON)
+    icerikler: Mapped[str] = mapped_column(Text)
+
+    kaynak: Mapped[str] = mapped_column(String(100))
+    kaynak_url: Mapped[str | None] = mapped_column(Text)
+
+    guncellenme_tarihi: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now()
     )

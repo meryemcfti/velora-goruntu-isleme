@@ -11,7 +11,7 @@ def test_crud():
     db = SessionLocal()
 
     try:
-        # 1. CREATE - Veri ekleme
+
         email = f"test-{uuid4().hex}@example.invalid"
 
         kullanici = Kullanici(
@@ -28,7 +28,7 @@ def test_crud():
         assert kullanici_id is not None
         print("[BASARILI] CREATE - Kullanici eklendi.")
 
-        # 2. READ - Veri okuma
+
         kayit = db.execute(
             select(Kullanici).where(
                 Kullanici.email == email
@@ -38,7 +38,7 @@ def test_crud():
         assert kayit.ad == "Velora Test"
         print("[BASARILI] READ - Kullanici okundu.")
 
-        # 3. UPDATE - Veri guncelleme
+
         kayit.ad = "Velora Guncel Test"
 
         db.flush()
@@ -47,7 +47,7 @@ def test_crud():
         assert kayit.ad == "Velora Guncel Test"
         print("[BASARILI] UPDATE - Kullanici guncellendi.")
 
-        # 4. DELETE - Veri silme
+
         db.delete(kayit)
         db.flush()
 

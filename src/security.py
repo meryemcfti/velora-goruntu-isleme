@@ -8,12 +8,10 @@ from pwdlib import PasswordHash
 from jwt.exceptions import InvalidTokenError
 
 
-# Ortam degiskenlerini yukle
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
-# JWT ayarlari
 SECRET_KEY = os.environ["JWT_SECRET_KEY"]
 ALGORITHM = os.environ["JWT_ALGORITHM"]
 ACCESS_TOKEN_EXPIRE_MINUTES = int(
@@ -30,7 +28,6 @@ if ACCESS_TOKEN_EXPIRE_MINUTES <= 0:
     raise RuntimeError("Token suresi gecersiz.")
 
 
-# Argon2 parola hash mekanizmasi
 password_hash = PasswordHash.recommended()
 
 

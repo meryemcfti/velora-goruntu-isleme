@@ -265,7 +265,6 @@ class UrunListeleriTest(unittest.TestCase):
             self.assertEqual(r.json()["toplam"], 1)
             print("15. Liste silme ve QR gecersizlestirme: OK")
 
-            # Koleksiyon ve liste senkronizasyonu
 
             yollar = []
 
@@ -285,7 +284,7 @@ class UrunListeleriTest(unittest.TestCase):
                 )
                 self.assertEqual(r.status_code, 201, r.text)
 
-            # Ikinci kullanicinin ayni urunu kendi listesine eklemesi
+
             r = client.post("/listeler", headers=h2, json={
                 "liste_adi": "Diger Kullanici Listesi"
             })
@@ -299,14 +298,14 @@ class UrunListeleriTest(unittest.TestCase):
             )
             self.assertEqual(r.status_code, 201, r.text)
 
-            # Birinci kullanicinin listesini paylas
+
             r = client.post(yollar[0] + "/paylas", headers=h1)
             self.assertEqual(r.status_code, 200, r.text)
 
             kod = r.json()["qr_verisi"].rsplit("/", 1)[-1]
             ortak_yol = f"/listeler/paylasilan/{kod}"
 
-            # Koleksiyon kaydini bul ve sil
+
             r = client.get("/urunler", headers=h1)
             self.assertEqual(r.status_code, 200, r.text)
 
@@ -331,7 +330,7 @@ class UrunListeleriTest(unittest.TestCase):
 
             print("S1. Tum listelerden otomatik silme: OK")
 
-            # Diger kullanicinin kayitlari korunmali
+
             r = client.get(diger_yol, headers=h2)
             self.assertEqual(r.status_code, 200, r.text)
             self.assertEqual(r.json()["urun_sayisi"], 1)
@@ -345,7 +344,7 @@ class UrunListeleriTest(unittest.TestCase):
 
             print("S2. Diger kullanicinin kayitlarini koruma: OK")
 
-            # Paylasilan listede silinen urun bulunmamali
+
             r = client.get(ortak_yol, headers=h2)
             self.assertEqual(r.status_code, 200, r.text)
             self.assertEqual(r.json()["urun_sayisi"], 0)
@@ -358,7 +357,7 @@ class UrunListeleriTest(unittest.TestCase):
 
             print("S3. QR listesinin otomatik guncellenmesi: OK")
 
-            # Ayni urunu ikinci kullanicidan geri aktar
+
             r = client.post(diger_yol + "/paylas", headers=h2)
             self.assertEqual(r.status_code, 200, r.text)
 
@@ -378,7 +377,6 @@ class UrunListeleriTest(unittest.TestCase):
 
             print("S4. Yeniden eklemede eski listelerin korunmasi: OK")
 
-            # Toplu urun ekleme testleri
 
             t1 = urun_olustur(h1, 10)
             t2 = urun_olustur(h1, 11)
@@ -472,7 +470,6 @@ class UrunListeleriTest(unittest.TestCase):
             listeyi_dogrula([t1, t2, t3])
 
             print("T8. Mevcut listeye yeni urun ekleme: OK")
-
 
 
         finally:

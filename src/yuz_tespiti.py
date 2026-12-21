@@ -111,4 +111,3 @@ def yuz_kirp(goruntu):
     yuz = goruntu[y:y+h, x:x+w].copy()
 
     return yuz, "Yüz başarıyla kırpıldı."
-

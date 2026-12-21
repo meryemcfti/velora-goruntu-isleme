@@ -13,6 +13,10 @@ from difflib import SequenceMatcher
 def normalize(metin):
     metin = metin.casefold().replace("ı", "i")
     metin = unicodedata.normalize("NFKD", metin)
+    metin = "".join(
+        c for c in metin
+        if not unicodedata.combining(c)
+    )
     return " ".join(re.findall(r"[a-z0-9]+", metin))
 
 
@@ -84,7 +88,7 @@ def icerik_bolgesi_tespit(goruntu):
         )
 
     adaylar = []
-    basliklar = ["ingredients", "icindekiler"]
+    basliklar = ["ingredients", "icindekiler", "ingredientes", "ingredienti"]
 
     for kelimeler in satirlar.values():
 
@@ -482,7 +486,7 @@ def icerik_bolgesi_tespit_v3(goruntu):
                 })
 
     if not isaretler:
-        return None
+        return ilk_roi
 
     satir_h = float(np.median([
         a["kutu"][3] - a["kutu"][1]
@@ -512,7 +516,9 @@ def icerik_bolgesi_tespit_v3(goruntu):
             *(a["eslesen"] for a in kume)
         )
 
-        if len(eslesen) < 3:
+        if len(eslesen) < 2 and not any(
+            a["baslik"] for a in kume
+        ):
             continue
 
         basliklar = [
@@ -541,6 +547,6 @@ def icerik_bolgesi_tespit_v3(goruntu):
         adaylar.append((skor, roi))
 
     if not adaylar:
-        return None
+        return ilk_roi
 
     return max(adaylar, key=lambda a: a[0])[1]

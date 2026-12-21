@@ -1,3 +1,8 @@
+
+from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
+from src.database import SessionLocal
+from src.models import KozmetikKatalogu, Urun, KullaniciUrunu, Kullanici
 import re
 import requests
 
@@ -31,23 +36,70 @@ def barkod_gecerli_mi(barkod: str) -> bool:
 def kozmetik_kategorisi(kategoriler: list) -> str:
     etiketler = {
         str(k).lower().split(":")[-1]
+        .strip().replace(" ", "-").replace("_", "-")
         for k in kategoriler
     }
 
     gida = {
         "dairies", "fermented-foods", "desserts",
         "snacks", "beverages", "foods",
-        "dairy-desserts", "fermented-milk-products"
+        "dairy-desserts", "fermented-milk-products",
+        "plant-based-foods-and-beverages",
+        "plant-based-foods", "fats",
+        "dietary-supplements", "food-supplements",
+        "medicine", "medicines", "drugs"
     }
 
     kozmetik = {
-        "cosmetics", "beauty-products",
-        "skin-care", "skincare", "face-care",
-        "body-care", "hair-care", "shampoos",
-        "face-creams", "moisturizers", "make-up",
-        "makeup", "sunscreens", "cleansers",
+        "serums", "face-serums", "facial-serums",
+        "eye-creams", "eye-care", "lipsticks",
+        "mascaras", "foundations", "concealers",
+        "eyeliners", "nail-polishes", "nail-care",
+        "micellar-waters", "make-up-removers",
+        "face-cleansers", "facial-cleansers",
+        "hair-masks", "hair-oils", "hair-serums",
+        "face-toners", "toners", "foot-creams",
+        "cleansing-milks", "cleansing-gels",
+        "exfoliants", "body-lotions", "body-butters",
+        "hand-soaps", "liquid-soaps",
+
+        "serums", "face-serums", "facial-serums",
+        "eye-creams", "eye-care", "lipsticks",
+        "mascaras", "foundations", "concealers",
+        "eyeliners", "nail-polishes", "nail-care",
+        "micellar-waters", "make-up-removers",
+        "face-cleansers", "facial-cleansers",
+        "hair-masks", "hair-oils", "hair-serums",
+        "face-toners", "toners", "foot-creams",
+        "cleansing-milks", "cleansing-gels",
+        "exfoliants", "body-lotions", "body-butters",
+        "hand-soaps", "liquid-soaps",
+
+        "cosmetics", "cosmetic-products",
+        "beauty-products", "skin-care", "skincare",
+        "face-care", "body-care", "hair-care",
+        "shampoos", "shampoo", "face-creams",
+        "moisturizers", "make-up", "makeup",
+        "sunscreens", "sunscreen", "cleansers",
         "soaps", "deodorants", "perfumes",
-        "personal-care", "toothpastes"
+        "personal-care", "toothpastes", "toothpaste",
+        "shower-gels", "showers-and-baths",
+        "suncare", "in-sun-protections",
+        "facial-creams", "body-creams",
+        "hand-creams", "hair-conditioners",
+        "lip-balms", "mouthwash", "body-milks",
+        "face-masks", "anti-aging-face-care-products",
+        "body-oils", "hair-dyes", "hair-gel",
+        "aftershaves", "anti-wrinkles-creams",
+        "day-creams", "body-wash", "lip-cosmetics",
+        "bubble-baths", "hair-sprays", "face-lotions",
+        "body-scrubs", "hair-removal",
+        "coiffants", "cremes-douche",
+        "cremes-hydratantes", "dentifrices",
+        "cuidados-com-a-pele",
+        "cuidados-com-os-cabelos",
+        "geles-de-ducha-normales",
+        "كريمات-مرطبة"
     }
 
     if etiketler & gida:
@@ -59,7 +111,7 @@ def kozmetik_kategorisi(kategoriler: list) -> str:
     return "belirsiz"
 
 
-def urun_sorgula(barkod: str) -> dict:
+def harici_urun_sorgula(barkod: str) -> dict:
     barkod = barkod.strip()
 
     if not barkod_gecerli_mi(barkod):
@@ -136,6 +188,163 @@ def urun_sorgula(barkod: str) -> dict:
     }
 
 
+def yerel_urun_sorgula(barkod: str):
+    with SessionLocal() as db:
+        p = db.scalar(
+            select(KozmetikKatalogu).where(
+                KozmetikKatalogu.barkod == barkod
+            )
+        )
+
+        if p is None:
+            return None
+
+        etiketli = (
+            kozmetik_kategorisi(p.kategoriler or [])
+            == "kozmetik"
+        )
+
+        icerikler = (p.icerikler or "").strip()
+
+        return {
+            "kategori_durumu": (
+                "kozmetik" if etiketli else "belirsiz"
+            ),
+            "kategoriler": p.kategoriler or [],
+            "barkod": barkod,
+            "bulundu": True,
+            "urun_adi": p.urun_adi,
+            "marka": p.marka or "",
+            "icerikler": icerikler if etiketli else "",
+            "icerik_var": bool(icerikler) and etiketli,
+            "ocr_gerekli": not etiketli or not icerikler,
+            "kaynak": p.kaynak,
+            "kaynak_url": p.kaynak_url or "",
+            "yerel_katalog": True,
+            "dogrulama_gerekli": True,
+            "uyari": (
+                "Icerik listesini urun ambalajindan dogrulayiniz."
+                if etiketli else
+                "Urun isimden siniflandirildi. Ambalajdan OCR yapiniz."
+            )
+        }
+
+
+def kisisel_urun_sorgula(barkod: str, kullanici_id: int):
+    with SessionLocal() as db:
+        p = db.scalar(
+            select(Urun)
+            .join(
+                KullaniciUrunu,
+                KullaniciUrunu.urun_id == Urun.id
+            )
+            .where(
+                Urun.barkod == barkod,
+                KullaniciUrunu.kullanici_id == kullanici_id
+            )
+        )
+
+        if p is None:
+            return None
+
+        icerikler = (p.icerikler or "").strip()
+
+        return {
+            "kategori_durumu": "kozmetik",
+            "kategoriler": [],
+            "barkod": barkod,
+            "bulundu": True,
+            "urun_adi": p.urun_adi,
+            "marka": p.marka or "",
+            "icerikler": icerikler,
+            "icerik_var": bool(icerikler),
+            "ocr_gerekli": not bool(icerikler),
+            "kaynak": "Kisisel urun koleksiyonu",
+            "kaynak_url": "",
+            "yerel_katalog": False,
+            "kisisel_kayit": True,
+            "dogrulama_gerekli": True,
+            "uyari": (
+                "Daha once kaydettiginiz urun. "
+                "Icerikleri ambalajdan dogrulayiniz."
+            )
+        }
+
+
+def urun_sorgula(barkod: str, kullanici_id: int | None = None) -> dict:
+    barkod = barkod.strip()
+
+    if not barkod_gecerli_mi(barkod):
+        raise HTTPException(
+            status_code=400,
+            detail="Gecersiz urun barkodu."
+        )
+
+    kisisel = (
+        kisisel_urun_sorgula(barkod, kullanici_id)
+        if kullanici_id is not None else None
+    )
+
+    if kisisel and kisisel["icerik_var"]:
+        return kisisel
+
+    yerel = yerel_urun_sorgula(barkod) or kisisel
+
+    if yerel and yerel["icerik_var"]:
+        return yerel
+
+    try:
+        sonuc = harici_urun_sorgula(barkod)
+    except HTTPException as e:
+        if e.status_code == 503 and yerel:
+            return yerel
+        raise
+
+    sonuc["yerel_katalog"] = False
+    sonuc["dogrulama_gerekli"] = True
+
+    if (
+        sonuc.get("bulundu")
+        and sonuc.get("icerik_var")
+        and sonuc.get("kategori_durumu") == "kozmetik"
+        and sonuc.get("urun_adi")
+    ):
+        with SessionLocal() as db:
+            degerler = {
+                "barkod": barkod,
+                "urun_adi": sonuc["urun_adi"][:255],
+                "marka": sonuc["marka"][:150] or None,
+                "kategori": "Diger kozmetik",
+                "kategoriler": sonuc["kategoriler"],
+                "icerikler": sonuc["icerikler"],
+                "kaynak": "Open Beauty Facts",
+                "kaynak_url": sonuc["kaynak_url"]
+            }
+
+            sorgu = insert(KozmetikKatalogu).values(
+                **degerler
+            )
+
+            sorgu = sorgu.on_conflict_do_update(
+                index_elements=["barkod"],
+                set_={
+                    k: v for k, v in degerler.items()
+                    if k != "barkod"
+                }
+            )
+
+            db.execute(sorgu)
+            db.commit()
+
+    elif yerel and not sonuc.get("bulundu"):
+        return yerel
+
+    return sonuc
+
+
 @router.get("/barkod/{barkod}")
-def barkod_endpoint(barkod: str):
-    return urun_sorgula(barkod)
+def barkod_endpoint(
+    barkod: str,
+    kullanici: Kullanici = Depends(aktif_kullanici)
+):
+    return urun_sorgula(barkod, kullanici.id)

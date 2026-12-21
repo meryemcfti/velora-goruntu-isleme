@@ -32,8 +32,6 @@ class ListeUrunIstegi(BaseModel):
     urun_id: int = Field(gt=0)
 
 
-
-
 class TopluListeUrunIstegi(BaseModel):
     urun_idleri: list[int] = Field(min_length=1, max_length=100)
 
@@ -204,7 +202,7 @@ def listeye_urun_ekle(
     kullanici: Kullanici = Depends(aktif_kullanici),
     db: Session = Depends(get_db)
 ):
-    # Ayni kullanicinin koleksiyon islemlerini sirala.
+
     db.execute(
         select(Kullanici.id)
         .where(Kullanici.id == kullanici.id)
@@ -402,7 +400,7 @@ def listeye_toplu_urun_ekle(
     if len(set(urun_idleri)) != len(urun_idleri):
         raise HTTPException(400, "Tekrarlanan urun kimligi.")
 
-    # Koleksiyon islemleriyle ayni kilit sirasi.
+
     db.execute(
         select(Kullanici.id)
         .where(Kullanici.id == kullanici.id)

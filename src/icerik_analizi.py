@@ -1,3 +1,5 @@
+from src.islev_cevirisi import islev_turkcelestir
+from src.inci_havuzu import hizli_ara, havuz_yukle
 
 import json
 import re
@@ -126,22 +128,32 @@ def icerik_analiz(metin, onaylandi=False):
                 "okunan_ad": ad,
                 "inci": inci,
                 "durum": "tanindi",
-                "islev": veritabani[inci]["islev"],
+                "islev": islev_turkcelestir(veritabani[inci]["islev"]),
+                "islev_orijinal": veritabani[inci]["islev"],
                 "kaynak": veritabani[inci]["kaynak"]
             })
 
         else:
-            oneriler = get_close_matches(
-                anahtar,
-                list(eslestirme.keys()),
-                n=3,
-                cutoff=0.84
-            )
+
+            eslesmeler = hizli_ara(anahtar, 3)
+
+            oneriler = [
+                x["inci"]
+                for x in eslesmeler
+                if x["skor"] >= 58.8
+            ]
+
+            aday_bilgi = havuz_yukle().get(anahtar, {})
 
             sonuclar.append({
                 "okunan_ad": ad,
                 "durum": "dogrulama_gerekli",
-                "oneriler": oneriler
+                "oneriler": oneriler,
+                "kaynakta_gozlemlendi": (
+                    aday_bilgi.get("sozluk_turu")
+                    == "icerik_adayi"
+                ),
+                "inci_dogrulandi": False
             })
 
     taninan = sum(

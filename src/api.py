@@ -46,7 +46,7 @@ from fastapi import File, UploadFile, HTTPException, Form
 from pydantic import BaseModel, Field, StrictBool
 
 from src.cilt_analizi import cilt_analiz
-from src.urun_ocr_v2 import urun_etiketi_oku_v2
+from src.hibrit_ocr import hibrit_icerik_oku
 from src.icerik_bolgesi import icerik_bolgesi_tespit_v3
 from src.kisisel_filtre import kisisel_analiz
 
@@ -138,7 +138,8 @@ def ocr_endpoint(
     x1: int | None = Form(None),
     y1: int | None = Form(None),
     x2: int | None = Form(None),
-    y2: int | None = Form(None)
+    y2: int | None = Form(None),
+    ai_aktif: bool = Form(False)
 ):
     goruntu = fotograf_yukle(dosya)
 
@@ -178,7 +179,12 @@ def ocr_endpoint(
         if roi is not None:
             roi_kaynagi = "otomatik_oneri"
 
-    sonuc = urun_etiketi_oku_v2(goruntu, roi=roi)
+    sonuc = hibrit_icerik_oku(
+        goruntu,
+        roi=roi,
+        ai_aktif=ai_aktif,
+        manuel_roi=roi_kaynagi == "manuel"
+    )
 
     sonuc["roi"] = [int(k) for k in roi] if roi is not None else None
     sonuc["roi_kaynagi"] = roi_kaynagi
@@ -215,6 +221,21 @@ def ocr_endpoint(
             "dogrulayiniz."
         )
 
+    if sonuc.get("ai_kullanildi"):
+        sonuc["ocr_skoru"] = None
+        sonuc["dusuk_guven"] = True
+        sonuc["guven_uyarisi"] = (
+            "Yapay zeka ile okundu. "
+            "Icerikleri ambalajla karsilastirarak onaylayiniz."
+        )
+        if roi_kaynagi != "manuel":
+            sonuc["roi"] = None
+            sonuc["roi_kullanildi"] = False
+            sonuc["roi_kaynagi"] = "ai_tam_fotograf"
+            sonuc["bolge_uyarisi"] = (
+                "Yapay zeka tam fotografi inceledi."
+            )
+
     return sonuc
 
 
@@ -249,12 +270,10 @@ def icerik_analizi_endpoint(
     return sonuc
 
 
-# Kullanici kimlik dogrulama sistemi
 from src.auth import router as auth_router
 app.include_router(auth_router)
 
 
-# Profil ve kisisel filtre sistemi
 from src.profil import router as profil_router
 app.include_router(profil_router)
 
@@ -279,12 +298,12 @@ from src.barkod import router as barkod_router
 
 app.include_router(barkod_router)
 
-# Kisisel urun koleksiyonu
+
 from src.urun_koleksiyonu import router as urun_router
 
 app.include_router(urun_router)
 
-# Paylasilabilir urun listeleri
+
 from src.urun_listeleri import router as liste_router
 
 app.include_router(liste_router)

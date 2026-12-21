@@ -46,7 +46,7 @@ def test_constraints():
 
         kullanici_id = kullanici.id
 
-        # 1. Gecerli tablo iliskisi
+
         profil = CiltProfili(
             kullanici_id=kullanici_id,
             cilt_tipi="karma"
@@ -58,7 +58,7 @@ def test_constraints():
         assert profil.kullanici_id == kullanici_id
         print("[BASARILI] Gecerli tablo iliskisi.")
 
-        # 2. Foreign Key kontrolu
+
         hata_bekle(
             db,
             KisiselFiltre(
@@ -69,7 +69,7 @@ def test_constraints():
             "FOREIGN KEY - Gecersiz kullanici engellendi."
         )
 
-        # 3. Benzersiz email kontrolu
+
         hata_bekle(
             db,
             Kullanici(
@@ -81,7 +81,7 @@ def test_constraints():
             "UNIQUE - Tekrar eden email engellendi."
         )
 
-        # 4. Bir kullaniciya tek cilt profili
+
         hata_bekle(
             db,
             CiltProfili(
@@ -92,7 +92,7 @@ def test_constraints():
             "UNIQUE - Ikinci cilt profili engellendi."
         )
 
-        # 5. Gecersiz uyelik paketi
+
         hata_bekle(
             db,
             Uyelik(
@@ -103,7 +103,7 @@ def test_constraints():
             "CHECK - Gecersiz uyelik engellendi."
         )
 
-        # 6. Tekrar eden kisisel filtre
+
         filtre = KisiselFiltre(
             kullanici_id=kullanici_id,
             icerik_adi="Glycerin"
@@ -122,7 +122,7 @@ def test_constraints():
             "UNIQUE - Tekrar eden filtre engellendi."
         )
 
-        # 7. CASCADE silme kontrolu
+
         db.delete(kullanici)
         db.flush()
 

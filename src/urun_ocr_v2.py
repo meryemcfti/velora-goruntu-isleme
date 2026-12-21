@@ -3,6 +3,67 @@ import cv2
 import numpy as np
 
 from src.urun_ocr import urun_etiketi_oku
+from src.ocr_temizleme import temizle
+
+
+def egim_duzelt(gri):
+    kenarlar = cv2.Canny(gri, 50, 150)
+
+    cizgiler = cv2.HoughLinesP(
+        kenarlar,
+        1,
+        np.pi / 180,
+        threshold=45,
+        minLineLength=max(30, gri.shape[1] // 12),
+        maxLineGap=20
+    )
+
+    if cizgiler is None:
+        return gri, 0.0
+
+    acilar = []
+
+    for x1, y1, x2, y2 in np.asarray(cizgiler).reshape(-1, 4):
+        aci = np.degrees(
+            np.arctan2(y2-y1, x2-x1)
+        )
+        aci = (aci + 90) % 180 - 90
+
+        if abs(aci) <= 20:
+            acilar.append(aci)
+
+    if len(acilar) < 5:
+        return gri, 0.0
+
+    aci = float(np.median(acilar))
+    sapma = np.median(
+        np.abs(np.array(acilar) - aci)
+    )
+
+    if abs(aci) < 1 or sapma > 3:
+        return gri, 0.0
+
+    h, w = gri.shape
+
+    matris = cv2.getRotationMatrix2D(
+        (w/2, h/2), aci, 1
+    )
+
+    cos = abs(matris[0, 0])
+    sin = abs(matris[0, 1])
+    yeni_w = int(np.ceil(h*sin + w*cos))
+    yeni_h = int(np.ceil(h*cos + w*sin))
+
+    matris[0, 2] += (yeni_w-w)/2
+    matris[1, 2] += (yeni_h-h)/2
+
+    sonuc = cv2.warpAffine(
+        gri, matris, (yeni_w, yeni_h),
+        flags=cv2.INTER_CUBIC,
+        borderMode=cv2.BORDER_REPLICATE
+    )
+
+    return sonuc, round(aci, 2)
 
 
 def urun_etiketi_oku_v2(goruntu, roi=None):
@@ -51,15 +112,25 @@ def urun_etiketi_oku_v2(goruntu, roi=None):
 
     yontemler = {
         "CLAHE": clahe,
-        "Keskinlestirme": keskin
+        "Keskinlestirme": keskin,
+        "Otsu": cv2.threshold(
+            clahe, 0, 255,
+            cv2.THRESH_BINARY + cv2.THRESH_OTSU
+        )[1]
     }
+
+    duzeltilmis, aci = egim_duzelt(keskin)
+
+    if aci != 0:
+        yontemler["Egim_duzeltme"] = duzeltilmis
 
     adaylar = []
 
     for ad, img in yontemler.items():
 
         sonuc = urun_etiketi_oku(
-            cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
+            cv2.cvtColor(img, cv2.COLOR_GRAY2BGR),
+            psm=11 if ad == "Otsu" else 6
         )
 
         if sonuc["basarili"]:
@@ -68,6 +139,32 @@ def urun_etiketi_oku_v2(goruntu, roi=None):
                 "metin": sonuc["metin"],
                 "ocr_skoru": sonuc["ocr_skoru"]
             })
+
+    for aday in adaylar:
+        temiz = temizle(aday["metin"])
+        aday.update(temiz)
+
+        toplam = len(temiz["icerikler"])
+        oran = temiz["taninan"] / max(1, toplam)
+
+        aday["secim_skoru"] = round(
+            aday["ocr_skoru"]
+            + 12 * oran
+            + 2 * min(temiz["taninan"], 8)
+            + 5 * temiz["baslik_bulundu"]
+            + min(toplam, 15) * 0.5,
+            2
+        )
+
+    adaylar = [
+        a for a in adaylar
+        if a["metin"].strip()
+    ]
+
+    adaylar.sort(
+        key=lambda a: a["secim_skoru"],
+        reverse=True
+    )
 
     return {
         "basarili": bool(adaylar),

@@ -4,7 +4,7 @@ import numpy as np
 import pytesseract
 
 
-def urun_etiketi_oku(goruntu):
+def urun_etiketi_oku(goruntu, psm=6, dil="eng"):
 
     if (
         not isinstance(goruntu, np.ndarray)
@@ -22,9 +22,9 @@ def urun_etiketi_oku(goruntu):
 
     gri = cv2.cvtColor(goruntu, cv2.COLOR_BGR2GRAY)
 
-    # Goruntu boyutunu OCR icin duzenle
+
     uzun_kenar = max(gri.shape)
-    hedef = min(max(uzun_kenar, 1000), 1800)
+    hedef = min(max(uzun_kenar, 1800), 3200)
     oran = hedef / uzun_kenar
 
     gri = cv2.resize(
@@ -37,8 +37,8 @@ def urun_etiketi_oku(goruntu):
     try:
         veri = pytesseract.image_to_data(
             gri,
-            lang="eng",
-            config="--psm 6",
+            lang=dil,
+            config=f"--oem 3 --psm {psm}",
             output_type=pytesseract.Output.DICT,
             timeout=20
         )

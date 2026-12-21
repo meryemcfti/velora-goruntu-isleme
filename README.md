@@ -1,172 +1,155 @@
+# Velora | Görüntü İşleme ve Yapay Zekâ
 
-# Velora — Görüntü İşleme
+Velora, cilt görüntülerinin bölgesel analizi, kozmetik ürün etiketlerinin okunması ve kişiselleştirilmiş bakım önerilerinin oluşturulması için geliştirilmiş Python tabanlı bir sistemdir.
 
-Velora, görüntü işleme ve yapay zekâ teknolojilerinden
-yararlanarak cilt görünümünün ve kozmetik ürün içeriklerinin
-değerlendirilmesini amaçlayan, kişiselleştirilmiş bakım
-odaklı bir mobil uygulama projesidir.
+FastAPI aracılığıyla Android mobil uygulamasına hizmet verir.
 
-Bu depo, Velora'nın görüntü işleme, makine öğrenmesi,
-veri tabanı ve sunucu tarafındaki bileşenlerini içermektedir.
+## Temel Modüller
 
-## Proje Özellikleri
+- Görüntü doğrulama ve kalite sınıflandırması
+- YuNet ile yüz tespiti
+- MediaPipe ile yüz haritası
+- Adaptif ROI belirleme
+- Bölgesel cilt görünümü analizi
+- OpenCV ve Tesseract ile OCR
+- INCI sözlüğü ve içerik normalizasyonu
+- Makine öğrenmesi destekli OCR düzeltmeleri
+- Türkçe NLP tabanlı bakım asistanı
+- Barkod ve kozmetik katalog sorgulama
+- Kişisel içerik filtreleri
+- Analiz geçmişi ve bakım yönetimi
+- İsteğe bağlı Gemini entegrasyonu
 
-- Görüntü ön işleme ve kalite değerlendirmesi
-- Otomatik yüz tespiti
-- Görüntülerden özellik çıkarımı
-- Makine öğrenmesi tabanlı görüntü sınıflandırma
-- Cilt görünümü analizi
-- OCR ile kozmetik ürün etiketi okuma
-- Kaynaklara dayalı kozmetik içerik analizi
-- Kişiselleştirilmiş içerik filtreleme
-- İlişkisel veri tabanı altyapısı
-- REST API ve Android uygulaması entegrasyonu
+## Görüntü İşleme Akışı
+
+    Görüntü Girişi
+           |
+    Görüntü Doğrulama
+           |
+    Özellik Çıkarımı
+           |
+    Velora ANN V3
+           |
+    Yüz Tespiti ve Haritalama
+           |
+    Bölgesel Analiz
+           |
+    Analiz Sonucu
+
+## Bölgesel Cilt Analizi
+
+Yüz; alın, burun, çene, sağ ve sol yanak, sağ ve sol göz altı olmak üzere yedi bölge üzerinden değerlendirilir.
+
+Kızarıklık, sivilce adayları, gözenek görünümü, göz altı koyuluğu, leke, doku ve ince çizgi görünümü analiz edilir.
+
+## Projeye Özgü Yapay Zekâ Modelleri
+
+### Velora ANN V3
+
+NumPy ile geliştirilen yapay sinir ağıdır.
+
+- Mimari: 6 → 32 → 16 → 4
+- Eğitilebilir parametre: 820
+- Aktivasyon: ReLU ve Softmax
+- Optimizasyon: Adam
+- Eğitim yöntemi: Geri yayılım
+- Hiperparametre deneyleri: 12
+- Veri seti: 3.172 örnek
+- Test kümesi: 760 örnek
+
+| Model | Test doğruluğu | Macro F1 |
+|---|---:|---:|
+| Random Forest V2 | %88,82 | %88,83 |
+| Random Forest V3 | %89,34 | %89,32 |
+| Velora ANN V3 | %89,21 | %89,02 |
+
+ANN V3, RF V2 modeline kıyasla kalitesiz görüntülerin yanlış kabulünü 33 örnekten 24 örneğe düşürmüştür. Normal görüntülerin yanlış reddi ise 38 örnekten 41 örneğe yükselmiştir.
+
+### Eğitim Grafikleri
+
+![Eğitim Kaybı](models/ann_v3_grafikler/01_kayip.png)
+
+![Doğruluk](models/ann_v3_grafikler/02_dogruluk.png)
+
+![Deneyler](models/ann_v3_grafikler/03_deneyler.png)
+
+![Karışıklık Matrisi](models/ann_v3_grafikler/04_confusion_matrix.png)
+
+### Velora INCI AI V1
+
+OCR kaynaklı yazım hatalarını değerlendiren Random Forest tabanlı aday eşleştirme modelidir. Metin benzerliği ve karakter özelliklerinden oluşan 11 sayısal özellik kullanır.
+
+Sentetik test sorgularında kabul edilen adayların doğruluğu %99,11, kapsama oranı %94,54 olmuştur. Bu sonuç gerçek ürün OCR doğruluğu anlamına gelmez.
+
+### Velora Care AI V1
+
+Türkçe bakım sorularını 11 konu sınıfına ayıran TF-IDF ve Logistic Regression tabanlı NLP modelidir.
+
+22 örnekten oluşan sınırlı test kümesinde 21 doğru sınıflandırma gerçekleştirmiştir (%95,45).
+
+Üretken dil modeli değildir. Sınıflandırma sonuçlarını kural tabanlı bakım önerileriyle birleştirir.
 
 ## Kullanılan Teknolojiler
 
-### Görüntü İşleme ve Yapay Zekâ
-
-- Python 3.12
-- Anaconda
-- Jupyter Notebook
-- OpenCV
-- NumPy
-- Matplotlib
-- Scikit-learn
-- Scikit-image
-- Tesseract OCR
-
-### Sunucu ve Veri Tabanı
-
-- FastAPI
-- Uvicorn
-- PostgreSQL
-- SQLAlchemy
-- Alembic
-- Docker
-- Psycopg
+Python, NumPy, OpenCV, MediaPipe, scikit-learn, scikit-image, Tesseract, Matplotlib, FastAPI, PostgreSQL, SQLAlchemy, Alembic ve JWT.
 
 ## Proje Yapısı
 
-| Dosya / Dizin | Açıklama |
-|---|---|
-| `src/` | Uygulama modülleri ve API |
-| `models/` | Makine öğrenmesi modelleri |
-| `data/` | Veri kaynakları |
-| `alembic/` | Veri tabanı migration dosyaları |
-| `tests/` | Sistem testleri |
-| `.ipynb` dosyaları | Araştırma ve geliştirme çalışmaları |
-| `requirements.txt` | Python bağımlılıkları |
-| `compose.yaml` | Docker yapılandırması |
-| `.env.example` | Örnek ortam yapılandırması |
+    src/                 API ve analiz modülleri
+    egitim/              Model eğitim kodları
+    models/              Modeller ve deney raporları
+    data/                Kozmetik içerik verileri
+    alembic/             Veri tabanı migration dosyaları
+    tests/               Testler
+    requirements.txt     Python bağımlılıkları
+
+## Yapay Sinir Ağı Notebook'u
+
+[ANN V3 Eğitim ve Model İnceleme](11_yapay_sinir_agi.ipynb)
+
+Notebook ağ mimarisini, eğitim algoritmasını, hiperparametre deneylerini ve kaydedilmiş sonuçları içerir.
 
 ## Kurulum
 
-### Python Ortamı
+Python 3.12, PostgreSQL ve Tesseract OCR gereklidir.
 
-```bash
-conda create -n velora --override-channels -c conda-forge python=3.12 -y
-conda activate velora
-python -m pip install -r requirements.txt
-```
+    conda create -n velora python=3.12
+    conda activate velora
+    python -m pip install -r requirements.txt
 
-### OCR Kurulumu (macOS)
+Yerel PostgreSQL servisini hazırlayın. Veri tabanı bağlantısını ve JWT ayarlarını yerel .env dosyasında tanımlayın.
 
-```bash
-brew install tesseract
-```
+    alembic upgrade head
+    python -m uvicorn src.api:app --host 0.0.0.0 --port 8000
 
-### Veri Tabanı Kurulumu
+API dokümantasyonu: http://127.0.0.1:8000/docs
 
-Docker Desktop çalışır durumda olmalıdır.
+Gemini kullanımı isteğe bağlıdır ve ayrı API anahtarı gerektirir.
 
-İlk kurulumda `.env.example` dosyasından kişisel bir
-`.env` dosyası oluşturulmalı ve örnek parola güçlü,
-benzersiz bir parola ile değiştirilmelidir.
+## Veri Kaynakları
 
-```bash
-docker compose up -d
-python -m alembic upgrade head
-```
+[Veri ve Model Kaynakları](VERI_KAYNAKLARI.md)
 
-Mevcut kurulumlarda ortam değişkenleri korunmalıdır.
-
-### API Sunucusunun Başlatılması
-
-```bash
-python -m uvicorn src.api:app --reload --port 8000
-```
-
-## Mobil Uygulama
-
-Velora'nın Android uygulaması ayrı bir GitHub deposunda
-geliştirilmektedir.
-
-[Velora — Mobil Programlama](https://github.com/meryemcfti/velora-mobil-programlama)
-
-## Proje Durumu
-
-Velora aktif geliştirme aşamasındadır.
-
-Görüntü işleme, makine öğrenmesi, kozmetik içerik analizi,
-mobil uygulama entegrasyonu ve veri tabanı altyapısına
-yönelik geliştirme ve test çalışmaları sürdürülmektedir.
-
-## Kaynaklar ve Atıflar
-
-- OpenCV Zoo — YuNet Face Detection
-- Scikit-image
-- Wikimedia Commons
-- Tesseract OCR
-- COSMILE Europe
-
-YuNet modeline ait lisans bilgisi `models/YuNet-LICENSE.txt`
-dosyasında bulunmaktadır. Kullanılan veri kaynaklarına
-ait kaynak ve lisans bilgileri proje kapsamında
-ayrıca kayıt altına alınmaktadır.
+Genişletilmiş veri setlerinin dağıtımı kaynakların lisans koşullarına bağlıdır.
 
 ## Sınırlamalar
 
-Velora tıbbi teşhis veya tedavi amacı taşımaz.
+Velora akademik amaçlı bir prototiptir. Model performansları kullanılan test kümelerine özgüdür. Sentetik veriler gerçek dünyadaki tüm koşulları temsil etmez. Cilt analizleri tıbbi teşhis niteliğinde değildir.
 
-Cilt görünümü değerlendirmeleri klinik sonuç niteliğinde
-değildir. Kozmetik içerik analizleri, herhangi bir ürünün
-kesin olarak güvenli veya zararlı olduğunu garanti etmez.
+## İlgili Proje
 
-Makine öğrenmesi modellerinin gerçek dünya koşullarındaki
-performansına yönelik doğrulama çalışmaları devam etmektedir.
+[velora-mobil-programlama](https://github.com/meryemcfti/velora-mobil-programlama)
 
-## Kullanici yonetimi ve analiz kayitlari
 
-- Argon2id ile guvenli sifre hashleme
-- JWT tabanli kimlik dogrulama
-- Kullanici kayit ve giris sistemi
-- Cilt profili olusturma ve guncelleme
-- Kisisel kozmetik icerik filtreleri
-- Cilt ve kozmetik analiz gecmisi
-- PostgreSQL veri kaliciligi
-- Kullanici bazli veri izolasyonu
-- Onaylanan kozmetik analizlerinin kaydedilmesi
+## Yerel Veri ve Model Dosyalari
 
-### Guvenlik
+GitHub surumu temel INCI sozlugu ile dagitilmaktadir.
+Genisletilmis INCI sozlugu, icerik adaylari ve INCI AI
+model agirliklari dagitim kosullari dogrulanana kadar
+yerel ortamda tutulmaktadir.
 
-JWT gizli anahtari .env dosyasinda saklanir.
-Kurulumda .env.example dosyasindaki JWT ayarlari
-tamamlanmali ve benzersiz bir gizli anahtar uretilmelidir.
+Bu ek dosyalar bulunmadiginda klasik icerik eslestirme
+kullanilir ve otomatik AI duzeltmesi uygulanmaz.
 
-### Test sonuclari
-
-- Guvenlik ve API testleri: 13/13
-- CRUD testleri: 4/4
-- Veri butunlugu testleri: 7/7
-- Veri kaliciligi testleri: 4/4
-- Toplam: 28/28 basarili
-
-### Test komutlari
-
-```bash
-python -m unittest discover -s tests -v
-python -m tests.test_database
-python -m tests.test_constraints
-python -m tests.test_persistence
-```
+Tam yerel surumun deney sonuclari model raporlarinda
+belgelenmistir.

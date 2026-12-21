@@ -136,7 +136,7 @@ def urun_ekle(
     if barkod and not barkod_gecerli_mi(barkod):
         raise HTTPException(400, "Gecersiz barkod.")
 
-    # Es zamanli isteklerde limitin asilmasini engelle.
+
     db.execute(
         select(Kullanici.id)
         .where(Kullanici.id == kullanici.id)
@@ -241,7 +241,7 @@ def urun_sil(
     kullanici: Kullanici = Depends(aktif_kullanici),
     db: Session = Depends(get_db)
 ):
-    # Ayni kullanicinin koleksiyon islemlerini sirala.
+
     db.execute(
         select(Kullanici.id)
         .where(Kullanici.id == kullanici.id)
@@ -252,12 +252,12 @@ def urun_sil(
         db, kullanici.id, kayit_id
     )
 
-    # Yalnizca kullanicinin kendi listelerini belirle.
+
     kullanici_listeleri = select(UrunListesi.id).where(
         UrunListesi.kullanici_id == kullanici.id
     )
 
-    # Urunu kullanicinin tum listelerinden kaldir.
+
     db.execute(
         delete(UrunListeAdimi).where(
             UrunListeAdimi.liste_id.in_(kullanici_listeleri),
@@ -265,7 +265,7 @@ def urun_sil(
         )
     )
 
-    # Koleksiyon kaydini ayni transaction icinde sil.
+
     db.delete(kayit)
     db.commit()
 

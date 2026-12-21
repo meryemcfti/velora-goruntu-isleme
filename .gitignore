@@ -229,3 +229,19 @@ __marimo__/
 .DS_Store
 
 /test_verileri/yuz_test.jpg
+
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+*_yedek_*/
+**/__pycache__/
+**/.ipynb_checkpoints/
+**/build/
+**/.gradle/
+**/local.properties
+tests/gercek_urun_fotograflari/
+veri_setleri/
+data/inci_adaylari.json

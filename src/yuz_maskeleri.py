@@ -46,7 +46,6 @@ BOLGE_INDEKSLERI = {
 }
 
 
-
 GOZ_ALT_KAPAK = {
     "sol_goz_alti": [33, 7, 163, 144, 145, 153, 154, 155, 133],
     "sag_goz_alti": [263, 249, 390, 373, 374, 380, 381, 382, 362]

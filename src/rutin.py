@@ -310,3 +310,102 @@ def hatirlatma_sil(
     db.commit()
 
     return {"basarili": True}
+
+
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
+from sqlalchemy.dialects.postgresql import insert
+from src.models import BakimTamamlanmaKaydi
+
+
+class BakimTamamlanmaIstegi(BaseModel):
+    bakim_tarihi: date
+    tamamlandi: bool
+
+
+@router.get("/takvim/kayitlar")
+def bakim_takvimini_getir(
+    baslangic: date,
+    bitis: date,
+    kullanici: Kullanici = Depends(aktif_kullanici),
+    db: Session = Depends(get_db)
+):
+    if bitis < baslangic or (bitis - baslangic).days > 366:
+        raise HTTPException(400, "Gecersiz tarih araligi.")
+
+    kayitlar = db.execute(
+        select(BakimTamamlanmaKaydi, BakimRutini)
+        .join(
+            BakimRutini,
+            BakimRutini.id == BakimTamamlanmaKaydi.rutin_id
+        )
+        .where(
+            BakimRutini.kullanici_id == kullanici.id,
+            BakimTamamlanmaKaydi.bakim_tarihi >= baslangic,
+            BakimTamamlanmaKaydi.bakim_tarihi <= bitis
+        )
+        .order_by(BakimTamamlanmaKaydi.bakim_tarihi)
+    ).all()
+
+    return {
+        "kayitlar": [
+            {
+                "rutin_id": rutin.id,
+                "rutin_adi": rutin.rutin_adi,
+                "rutin_tipi": rutin.rutin_tipi,
+                "bakim_tarihi": kayit.bakim_tarihi.isoformat(),
+                "tamamlandi": kayit.tamamlandi
+            }
+            for kayit, rutin in kayitlar
+        ]
+    }
+
+
+@router.put("/{rutin_id}/tamamlanma")
+def bakim_tamamlanma_kaydet(
+    rutin_id: int,
+    istek: BakimTamamlanmaIstegi,
+    kullanici: Kullanici = Depends(aktif_kullanici),
+    db: Session = Depends(get_db)
+):
+    rutin = rutin_bul(db, kullanici.id, rutin_id)
+
+    bugun = datetime.now(
+        ZoneInfo("Europe/Istanbul")
+    ).date()
+
+    if istek.bakim_tarihi > bugun:
+        raise HTTPException(400, "Gelecek tarih kaydedilemez.")
+
+    if not rutin.aktif:
+        raise HTTPException(400, "Rutin aktif degil.")
+
+    zaman = (
+        datetime.now(timezone.utc)
+        if istek.tamamlandi else None
+    )
+
+    sorgu = insert(BakimTamamlanmaKaydi).values(
+        rutin_id=rutin.id,
+        bakim_tarihi=istek.bakim_tarihi,
+        tamamlandi=istek.tamamlandi,
+        tamamlanma_zamani=zaman
+    )
+
+    sorgu = sorgu.on_conflict_do_update(
+        constraint="uq_rutin_bakim_tarihi",
+        set_={
+            "tamamlandi": istek.tamamlandi,
+            "tamamlanma_zamani": zaman
+        }
+    )
+
+    db.execute(sorgu)
+    db.commit()
+
+    return {
+        "basarili": True,
+        "rutin_id": rutin.id,
+        "bakim_tarihi": istek.bakim_tarihi.isoformat(),
+        "tamamlandi": istek.tamamlandi
+    }

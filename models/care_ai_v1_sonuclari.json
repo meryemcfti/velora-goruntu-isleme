@@ -1,0 +1,8 @@
+{
+  "egitim_cumlesi": 352,
+  "test_cumlesi": 22,
+  "sinif_sayisi": 11,
+  "test_dogrulugu": 0.9545454545454546,
+  "algoritma": "TF-IDF + Logistic Regression",
+  "veri_turu": "Elle hazirlanmis Turkce ornekler"
+}

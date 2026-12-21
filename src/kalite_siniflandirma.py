@@ -1,5 +1,6 @@
 
 import joblib
+from .ann_tahmin import ann_model_yukle
 import numpy as np
 
 from pathlib import Path
@@ -44,7 +45,7 @@ def kalite_siniflandir(goruntu):
 
     ozellikler = ozellik_cikar(goruntu)
 
-    model = model_yukle()
+    model = ann_model_yukle()
 
     olasiliklar = model.predict_proba(
         [list(ozellikler.values())]
@@ -79,6 +80,7 @@ def kalite_siniflandir(goruntu):
         "durum": "uygun" if uygun else "tekrar_cek",
         "etiket": etiket,
         "model_skoru": skor,
+        "kalite_modeli": "Velora ANN V3",
         "ozellikler": ozellikler,
         "olcumler": kontrol["olcumler"],
         "uyarilar": kontrol["uyarilar"],

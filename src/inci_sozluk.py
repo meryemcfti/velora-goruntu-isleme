@@ -1,3 +1,4 @@
+from src.inci_havuzu import havuz_yukle, hizli_ara
 import json
 
 from pathlib import Path
@@ -19,61 +20,11 @@ SOZLUK_YOLU = (
 
 
 def sozluk_yukle():
-    return json.loads(
-        SOZLUK_YOLU.read_text(encoding="utf-8")
-    )
+    return havuz_yukle()
 
 
 def icerik_ara(sorgu, limit=15):
-    sorgu = normalize(sorgu)
-    if not sorgu:
-        return []
-
-    sonuclar = []
-
-    for inci, bilgi in sozluk_yukle().items():
-        adlar = [
-            normalize(inci),
-            *[
-                normalize(ad)
-                for ad in bilgi.get("alternatif_adlar", [])
-            ]
-        ]
-
-        skor = 0
-
-        for ad in adlar:
-            if sorgu == ad:
-                puan = 100
-            elif ad.startswith(sorgu):
-                puan = 90
-            elif sorgu in ad:
-                puan = 80
-            elif len(sorgu) >= 3:
-                benzerlik = SequenceMatcher(
-                    None, sorgu, ad
-                ).ratio()
-
-                puan = (
-                    benzerlik * 70
-                    if benzerlik >= 0.70 else 0
-                )
-            else:
-                puan = 0
-
-            skor = max(skor, puan)
-
-        if skor > 0:
-            sonuclar.append({
-                "inci": inci,
-                "skor": round(skor, 2)
-            })
-
-    sonuclar.sort(
-        key=lambda x: (-x["skor"], x["inci"])
-    )
-
-    return sonuclar[:limit]
+    return hizli_ara(sorgu, limit)
 
 
 @router.get("/ara")
