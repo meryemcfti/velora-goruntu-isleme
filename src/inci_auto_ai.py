@@ -1,3 +1,4 @@
+import re
 import numpy as np
 
 from rapidfuzz import process, fuzz
@@ -18,7 +19,7 @@ def otomatik_duzelt(metin):
     if (
         len(sorgu) < 5
         or sorgu in genis_sozluk()
-        or any(c.isdigit() for c in sorgu)
+        or re.match(r"^ci\s*\d", sorgu) is not None
     ):
         return sonuc
 
@@ -71,7 +72,9 @@ def otomatik_duzelt(metin):
     if (
         skor >= 0.95
         and fark >= 0.20
-        and not any(c.isdigit() for c in hedef)
+        and re.findall(r"\d+(?:[.,-]\d+)*", metin)
+        == re.findall(r"\d+(?:[.,-]\d+)*", hedef)
+        and re.match(r"^ci\s*\d", norm(hedef)) is None
     ):
         sonuc["sonuc"] = hedef
         sonuc["degisti"] = True

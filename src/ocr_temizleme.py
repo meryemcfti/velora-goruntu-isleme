@@ -19,7 +19,9 @@ def norm(metin):
 
 BASLIK = re.compile(
     r"\b(?:ingredients?|ingredientes|ingredienti|"
-    r"i[cç][iıİ]ndek[iıİ]ler|i[cç]er[iıİ]kler)\b\s*[:.]?",
+    r"i[cç][iıİ]ndek[iıİ]ler|i[cç]er[iıİ]kler|"
+    r"[iıİ][gğ][iıİ]ndek[iıİ]ler|"
+    r"keindekiler|kindekiler)\b\s*[:,.]?",
     re.IGNORECASE
 )
 
@@ -33,6 +35,11 @@ BITIS = re.compile(
     r"www\.|https?://|"
     r"tel\s*:|telefon\s*:|"
     r"batch no|lot no|"
+    r"nas[ıi]l\s+kullan[ıi]l[ıi]r|"
+    r"di[sş]lerinizi|"
+    r"agda\s+bantlari\s+kullanimi|"
+    r"(?:re|7r\s+)?sponsible\s+person|"
+    r"daha\s+fazla\s+bilgi\s+i[cç]in|"
     r"son kullanma tarihi)\b",
     re.IGNORECASE
 )
@@ -141,7 +148,7 @@ def temizle(metin):
     taninan = 0
 
     for parca in icerik_parcalari(metin):
-        parca = parca.strip(" \t.:;•")
+        parca = parca.strip(" \t.:;•*†‡")
 
         if not parca or not re.search(r"[A-Za-z]", parca):
             continue

@@ -124,13 +124,33 @@ def urun_etiketi_oku_v2(goruntu, roi=None):
     if aci != 0:
         yontemler["Egim_duzeltme"] = duzeltilmis
 
+    yontemler.update({
+        "Gri_PSM6": gri,
+        "Gri_PSM11": gri,
+        "CLAHE_PSM11": clahe,
+        "Adaptif_Gaussian": cv2.adaptiveThreshold(
+            gri, 255,
+            cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+            cv2.THRESH_BINARY, 31, 10
+        ),
+        "Buyutme": cv2.resize(
+            gri, None, fx=1.5, fy=1.5,
+            interpolation=cv2.INTER_CUBIC
+        )
+    })
+
     adaylar = []
 
     for ad, img in yontemler.items():
 
         sonuc = urun_etiketi_oku(
             cv2.cvtColor(img, cv2.COLOR_GRAY2BGR),
-            psm=11 if ad == "Otsu" else 6
+            psm=11 if ad in {
+                "Otsu",
+                "Gri_PSM11",
+                "CLAHE_PSM11",
+                "Adaptif_Gaussian"
+            } else 6
         )
 
         if sonuc["basarili"]:
@@ -148,11 +168,10 @@ def urun_etiketi_oku_v2(goruntu, roi=None):
         oran = temiz["taninan"] / max(1, toplam)
 
         aday["secim_skoru"] = round(
-            aday["ocr_skoru"]
-            + 12 * oran
-            + 2 * min(temiz["taninan"], 8)
-            + 5 * temiz["baslik_bulundu"]
-            + min(toplam, 15) * 0.5,
+            0.45 * aday["ocr_skoru"]
+            + 30 * oran
+            + 4 * min(temiz["taninan"], 20)
+            + 5 * temiz["baslik_bulundu"],
             2
         )
 

@@ -14,8 +14,15 @@ def yerel_ai_uygula(sonuc):
         return sonuc
 
     model_mevcut = model_yukle() is not None
-    orijinal = sonuc.get("metin", "")
-    kontrol = temizle(orijinal)
+    adaylar = sonuc.get("adaylar", [])
+    if adaylar and "icerikler" in adaylar[0]:
+        kontrol = adaylar[0]
+        orijinal = kontrol.get(
+            "ham_metin", sonuc.get("metin", "")
+        )
+    else:
+        orijinal = sonuc.get("metin", "")
+        kontrol = temizle(orijinal)
 
     detay = [
         otomatik_duzelt(ad)
