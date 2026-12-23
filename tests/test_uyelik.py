@@ -205,7 +205,7 @@ class UyelikTestleri(unittest.TestCase):
                 )
                 self.assertEqual(
                     paketler["yillik"],
-                    {"tutar": "1000.00", "gun": 365}
+                    {"tutar": "999.90", "gun": 365}
                 )
                 print("OK 12 - Aylik ve yillik paket bilgileri")
 
@@ -248,7 +248,7 @@ class UyelikTestleri(unittest.TestCase):
 
                 self.assertTrue(sonuc["basarili"])
                 self.assertEqual(sonuc["plan"], "yillik")
-                self.assertEqual(sonuc["tutar"], "1000.00")
+                self.assertEqual(sonuc["tutar"], "999.90")
                 self.assertEqual(
                     sonuc["uyelik"]["paket"], "premium"
                 )
@@ -274,7 +274,7 @@ class UyelikTestleri(unittest.TestCase):
                 ))
                 self.assertEqual(len(gecmis), 2)
                 self.assertTrue(all(
-                    k["tutar"] == "1000.00"
+                    k["tutar"] == "999.90"
                     for k in gecmis
                 ))
                 print("OK 17 - Yillik odeme kayitlari")

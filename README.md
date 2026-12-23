@@ -181,7 +181,7 @@ performans değerlendirmesi yerine geçmez.
 - Free üyelik: Koleksiyonda en fazla 5 ürün.
 - Premium üyelik: Koleksiyon ürün sınırı kaldırılır.
 - Aylık Premium: 99,90 TL / 30 gün.
-- Yıllık Premium: 1.000 TL / 365 gün.
+- Yıllık Premium: 999,90 TL / 365 gün.
 - Başarılı ve başarısız demo ödeme senaryoları.
 - Üyelik süresi, iptal ve ödeme geçmişi kontrolleri.
 

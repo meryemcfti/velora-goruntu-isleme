@@ -29,7 +29,7 @@ PREMIUM_PAKETLER = {
         "gun": PREMIUM_GUN
     },
     "yillik": {
-        "tutar": Decimal("1000.00"),
+        "tutar": Decimal("999.90"),
         "gun": 365
     }
 }
