@@ -18,6 +18,99 @@ from .cilt_gorunumu import (
 )
 
 
+
+def aday_koordinatlarini_duzelt(sonuc, sx, sy):
+    for aday in sonuc.get("adaylar", []):
+        for anahtar in ("x", "genislik"):
+            if anahtar in aday:
+                aday[anahtar] = int(round(aday[anahtar] / sx))
+
+        for anahtar in ("y", "yukseklik"):
+            if anahtar in aday:
+                aday[anahtar] = int(round(aday[anahtar] / sy))
+
+        if "alan" in aday:
+            aday["alan"] = round(aday["alan"] / (sx * sy), 2)
+
+    return sonuc
+
+
+
+def sivilce_leke_ayir(sivilce, leke):
+    if leke.get("durum") != "tamamlandi":
+        return leke
+
+    def kesisim(a, b):
+        x1 = max(a["x"], b["x"])
+        y1 = max(a["y"], b["y"])
+
+        x2 = min(
+            a["x"] + a["genislik"],
+            b["x"] + b["genislik"]
+        )
+
+        y2 = min(
+            a["y"] + a["yukseklik"],
+            b["y"] + b["yukseklik"]
+        )
+
+        ortak = max(0, x2-x1) * max(0, y2-y1)
+
+        alan = min(
+            a["genislik"] * a["yukseklik"],
+            b["genislik"] * b["yukseklik"]
+        )
+
+        return ortak / max(1, alan)
+
+    onceki = leke.get("adaylar", [])
+    sivilceler = sivilce.get("adaylar", [])
+
+    kalan = []
+    cakisan = []
+
+    for aday in onceki:
+        oran = max(
+            (kesisim(aday, a) for a in sivilceler),
+            default=0.0
+        )
+
+        if oran >= 0.80:
+            cakisan.append({
+                **aday,
+                "kesisim_orani": round(oran, 4)
+            })
+        else:
+            kalan.append(aday)
+
+    eski_alan = sum(a["alan"] for a in onceki)
+    yeni_alan = sum(a["alan"] for a in kalan)
+
+    oran = (
+        leke.get("leke_aday_orani", 0)
+        * yeni_alan / eski_alan
+        if eski_alan > 0 else 0.0
+    )
+
+    if oran < 0.5:
+        seviye = "Düşük"
+    elif oran < 2:
+        seviye = "Hafif"
+    elif oran < 5:
+        seviye = "Orta"
+    else:
+        seviye = "Belirgin"
+
+    leke["adaylar"] = kalan
+    leke["leke_aday_sayisi"] = len(kalan)
+    leke["leke_aday_orani"] = round(oran, 2)
+    leke["seviye"] = seviye
+    leke["sivilce_ile_cakisan_adaylar"] = cakisan
+    leke["cakisan_aday_sayisi"] = len(cakisan)
+
+    return leke
+
+
 def cilt_analiz(goruntu):
 
     kalite = kalite_siniflandir(goruntu)
@@ -88,11 +181,39 @@ def cilt_analiz(goruntu):
 
     referans_a = float(np.median(referans))
 
+    noktalar = haritalar[0]
+
+    goz_mesafesi = float(np.linalg.norm(
+        noktalar[33, :2] - noktalar[263, :2]
+    ))
+
+    oran = 1.0
+
+    if np.isfinite(goz_mesafesi) and goz_mesafesi > 0:
+        oran = float(np.clip(240.0 / goz_mesafesi, 0.1, 1.0))
+
+    if oran < 1.0:
+        standart = cv2.resize(
+            hizali, None, fx=oran, fy=oran,
+            interpolation=cv2.INTER_AREA
+        )
+    else:
+        standart = hizali
+
+    sx = standart.shape[1] / hizali.shape[1]
+    sy = standart.shape[0] / hizali.shape[0]
+
     gorunum = {}
 
     for ad, bilgi in bolgeler.items():
 
         maske = bilgi["maske"]
+
+        standart_maske = cv2.resize(
+            maske,
+            (standart.shape[1], standart.shape[0]),
+            interpolation=cv2.INTER_NEAREST
+        )
 
         if ad in ("sol_goz_alti", "sag_goz_alti"):
 
@@ -114,8 +235,9 @@ def cilt_analiz(goruntu):
             "kizariklik": kizariklik_analiz(
                 hizali, maske, referans_a
             ),
-            "sivilce": sivilce_analiz(
-                hizali, maske
+            "sivilce": aday_koordinatlarini_duzelt(
+                sivilce_analiz(standart, standart_maske),
+                sx, sy
             ),
             "leke": leke_analiz(
                 hizali, maske
@@ -129,8 +251,9 @@ def cilt_analiz(goruntu):
             "burun", "sol_yanak",
             "sag_yanak", "alin"
         ):
-            sonuc["gozenek"] = gozenek_analiz(
-                hizali, maske
+            sonuc["gozenek"] = aday_koordinatlarini_duzelt(
+                gozenek_analiz(standart, standart_maske),
+                sx, sy
             )
 
         if ad in (
@@ -139,6 +262,10 @@ def cilt_analiz(goruntu):
             sonuc["ince_cizgi"] = ince_cizgi_analiz(
                 hizali, maske
             )
+
+        sonuc["leke"] = sivilce_leke_ayir(
+            sonuc["sivilce"], sonuc["leke"]
+        )
 
         gorunum[ad] = sonuc
 

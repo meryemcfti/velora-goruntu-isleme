@@ -176,7 +176,7 @@ def gozenek_analiz(goruntu, maske):
     aday = np.zeros_like(gri)
 
     aday[
-        (detay > 12)
+        (detay > 18)
         & (guvenli_maske > 0)
     ] = 255
 
@@ -225,7 +225,7 @@ def gozenek_analiz(goruntu, maske):
         "koyu_nokta_aday_sayisi": sayi,
         "aday_yogunlugu": round(yogunluk, 2),
         "adaylar": bulunanlar,
-        "yontem": "blackhat_bilesen_v1"
+        "yontem": "blackhat_bilesen_v2"
     }
 
 
@@ -265,9 +265,9 @@ def goz_alti_analiz(goruntu, maske, referans_maske):
     )
 
     renk_puani = (
-        0.5 * koyuluk
-        + 0.25 * max(0, kirmizi_farki)
-        + 0.25 * max(0, mavi_farki)
+        0.25 * koyuluk
+        + 0.375 * max(0, kirmizi_farki)
+        + 0.375 * max(0, mavi_farki)
     )
 
     l = pikseller[:, 0]
@@ -293,7 +293,7 @@ def goz_alti_analiz(goruntu, maske, referans_maske):
 
         "morluk_gorunumu": {
             "seviye": seviye(
-                renk_puani, (4, 8, 15)
+                renk_puani, (5, 10, 18)
             ),
             "renk_puani": round(renk_puani, 2),
             "koyuluk_farki": round(koyuluk, 2),
@@ -308,7 +308,7 @@ def goz_alti_analiz(goruntu, maske, referans_maske):
             "golge_puani": round(golge_puani, 2)
         },
 
-        "yontem": "lab_goz_alti_v1",
+        "yontem": "lab_goz_alti_v2",
 
         "uyari": (
             "Golgelenme fiziksel cokukluk "
