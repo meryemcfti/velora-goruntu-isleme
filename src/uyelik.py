@@ -23,9 +23,21 @@ router = APIRouter(
 DEMO_TUTAR = Decimal("99.90")
 PREMIUM_GUN = 30
 
+PREMIUM_PAKETLER = {
+    "aylik": {
+        "tutar": DEMO_TUTAR,
+        "gun": PREMIUM_GUN
+    },
+    "yillik": {
+        "tutar": Decimal("1000.00"),
+        "gun": 365
+    }
+}
+
 
 class DemoOdemeIstegi(BaseModel):
     sonuc: Literal["basarili", "basarisiz"]
+    plan: Literal["aylik", "yillik"] = "aylik"
 
 
 def uyelik_bul(db, kullanici_id):
@@ -63,6 +75,13 @@ def uyelik_verisi(db, kullanici_id):
         "demo_tutar": str(DEMO_TUTAR),
         "para_birimi": "TRY",
         "premium_gun": PREMIUM_GUN,
+        "premium_paketler": {
+            ad: {
+                "tutar": str(paket["tutar"]),
+                "gun": paket["gun"]
+            }
+            for ad, paket in PREMIUM_PAKETLER.items()
+        },
         "demo": True
     }
 
@@ -86,10 +105,12 @@ def demo_odeme(
     if premium_mu(db, kullanici.id):
         raise HTTPException(409, "Premium uyeliginiz zaten aktif.")
 
+    secilen_paket = PREMIUM_PAKETLER[istek.plan]
+
     odeme = DemoOdeme(
         kullanici_id=kullanici.id,
         islem_no="DEMO-" + uuid4().hex,
-        tutar=DEMO_TUTAR,
+        tutar=secilen_paket["tutar"],
         para_birimi="TRY",
         durum=istek.sonuc
     )
@@ -107,7 +128,7 @@ def demo_odeme(
         uyelik.paket = "premium"
         uyelik.durum = "aktif"
         uyelik.baslangic_tarihi = simdi
-        uyelik.bitis_tarihi = simdi + timedelta(days=PREMIUM_GUN)
+        uyelik.bitis_tarihi = simdi + timedelta(days=secilen_paket["gun"])
 
     db.commit()
     db.refresh(odeme)
@@ -116,6 +137,8 @@ def demo_odeme(
         "basarili": istek.sonuc == "basarili",
         "islem_no": odeme.islem_no,
         "odeme_durumu": odeme.durum,
+        "plan": istek.plan,
+        "tutar": str(odeme.tutar),
         "demo": True,
         "mesaj": (
             "Demo odeme basarili. Premium uyelik aktif."

@@ -195,6 +195,108 @@ class UyelikTestleri(unittest.TestCase):
                 self.assertEqual(sonuc["paket"], "free")
                 print("OK 11 - Suresi dolan Premium uyelik")
 
+                paketler = sonuc = kontrol(client.get(
+                    "/uyelik", headers=b
+                ))["premium_paketler"]
+
+                self.assertEqual(
+                    paketler["aylik"],
+                    {"tutar": "99.90", "gun": 30}
+                )
+                self.assertEqual(
+                    paketler["yillik"],
+                    {"tutar": "1000.00", "gun": 365}
+                )
+                print("OK 12 - Aylik ve yillik paket bilgileri")
+
+                kontrol(client.post(
+                    "/uyelik/demo-odeme",
+                    headers=b,
+                    json={
+                        "sonuc": "basarili",
+                        "plan": "gecersiz"
+                    }
+                ), 422)
+                print("OK 13 - Gecersiz paket engeli")
+
+                sonuc = kontrol(client.post(
+                    "/uyelik/demo-odeme",
+                    headers=b,
+                    json={
+                        "sonuc": "basarisiz",
+                        "plan": "yillik"
+                    }
+                ))
+                self.assertFalse(sonuc["basarili"])
+                self.assertEqual(
+                    sonuc["uyelik"]["paket"], "free"
+                )
+                print("OK 14 - Basarisiz yillik odeme")
+
+                once = datetime.now(timezone.utc)
+
+                sonuc = kontrol(client.post(
+                    "/uyelik/demo-odeme",
+                    headers=b,
+                    json={
+                        "sonuc": "basarili",
+                        "plan": "yillik"
+                    }
+                ))
+
+                sonra = datetime.now(timezone.utc)
+
+                self.assertTrue(sonuc["basarili"])
+                self.assertEqual(sonuc["plan"], "yillik")
+                self.assertEqual(sonuc["tutar"], "1000.00")
+                self.assertEqual(
+                    sonuc["uyelik"]["paket"], "premium"
+                )
+                self.assertIsNone(
+                    sonuc["uyelik"]["urun_limiti"]
+                )
+                print("OK 15 - Yillik Premium aktivasyonu")
+
+                bitis = datetime.fromisoformat(
+                    sonuc["uyelik"]["bitis_tarihi"]
+                )
+
+                self.assertGreaterEqual(
+                    bitis, once + timedelta(days=365)
+                )
+                self.assertLessEqual(
+                    bitis, sonra + timedelta(days=365)
+                )
+                print("OK 16 - 365 gunluk uyelik suresi")
+
+                gecmis = kontrol(client.get(
+                    "/uyelik/odemeler", headers=b
+                ))
+                self.assertEqual(len(gecmis), 2)
+                self.assertTrue(all(
+                    k["tutar"] == "1000.00"
+                    for k in gecmis
+                ))
+                print("OK 17 - Yillik odeme kayitlari")
+
+                kontrol(client.post(
+                    "/uyelik/demo-odeme",
+                    headers=b,
+                    json={
+                        "sonuc": "basarili",
+                        "plan": "aylik"
+                    }
+                ), 409)
+                print("OK 18 - Aktif yillik uyelikte tekrar odeme engeli")
+
+                iptal = kontrol(client.delete(
+                    "/uyelik/premium", headers=b
+                ))
+                self.assertEqual(iptal["paket"], "free")
+                self.assertEqual(iptal["urun_limiti"], 5)
+                print("OK 19 - Yillik uyelik iptali")
+
+
         finally:
             kaynak = get_db()
             db = next(kaynak)
