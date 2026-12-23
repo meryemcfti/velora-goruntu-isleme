@@ -36,7 +36,7 @@ def cilt_kaydet(db, kullanici_id, sonuc):
         basarili=True,
         kalite_sonucu=jsonable_encoder(sonuc.get("kalite")),
         gorunum_sonucu=jsonable_encoder(sonuc.get("gorunum")),
-        model_surumu="V3"
+        model_surumu="V4"
     )
 
     db.add(kayit)

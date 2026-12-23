@@ -132,7 +132,8 @@ class BakimApiTest(unittest.TestCase):
                     yeni_id = analiz_ekle(
                         k1.id,
                         "sivilce",
-                        simdi - timedelta(days=1)
+                        simdi - timedelta(days=1),
+                        surum="V4"
                     )
 
                     db.commit()
@@ -148,7 +149,7 @@ class BakimApiTest(unittest.TestCase):
                         "sivilce"
                     )
 
-                    print("OK - En guncel analiz secildi")
+                    print("OK - En guncel V4 analizi secildi")
 
                     analiz_ekle(
                         k1.id,

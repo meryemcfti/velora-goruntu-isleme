@@ -75,7 +75,7 @@ class AnalizKayitTestleri(unittest.TestCase):
                     return_value={
                         "basarili": True,
                         "kalite": {"test": True},
-                        "yontem": "bolgesel_cilt_analizi_v2",
+                        "yontem": "bolgesel_cilt_analizi_v3",
                         "bolge_sayisi": 7,
                         "eksik_bolgeler": [],
                         "gorunum": {
@@ -114,10 +114,10 @@ class AnalizKayitTestleri(unittest.TestCase):
                 kayit = r.json()[0]
 
                 self.assertEqual(kayit["id"], kayit_id)
-                self.assertEqual(kayit["model_surumu"], "V3")
+                self.assertEqual(kayit["model_surumu"], "V4")
                 self.assertEqual(kayit["gorunum"], beklenen_gorunum)
 
-                print("OK - V3 kaydi ve bolgesel JSON dogrulandi")
+                print("OK - V4 kaydi ve bolgesel JSON dogrulandi")
 
                 with patch("src.api.fotograf_yukle"), patch(
                     "src.api.cilt_analiz",

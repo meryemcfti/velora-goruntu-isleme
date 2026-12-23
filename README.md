@@ -160,7 +160,11 @@ belgelenmistir.
 
 | Test grubu | Sonuç |
 |---|---:|
-| Genel otomatik testler | 70/70 |
+| Genel otomatik testler | 102/102 |
+| Yeni cilt algoritması testleri | 10/10 |
+| Yeni OCR algoritması testleri | 12/12 |
+| Yeni INCI AI karar testleri | 10/10 |
+| V3/V4 bakım entegrasyonu kontrolleri | 7/7 |
 | CRUD kontrolleri | 4/4 |
 | Veri kalıcılığı | 4/4 |
 | Veri bütünlüğü | 7/7 |
@@ -189,3 +193,15 @@ performans değerlendirmesi yerine geçmez.
 Gerçek ödeme veya kart tahsilatı yapılmaz.
 
 Üyelik altyapısındaki 19 kontrol başarılıdır.
+
+
+## Algoritma ve Deney Raporu
+
+23 Aralık 2026 tarihli OCR ve bölgesel cilt analizi
+geliştirmeleri, parametre deneyleri, performans
+ölçümleri ve bilimsel sınırlılıklar:
+
+[Algoritma ve Deney Raporu](ALGORITMA_VE_DENEY_RAPORU.md)
+
+Güncel cilt analiz kayıt sürümü V4, bölgesel
+analiz yöntemi bolgesel_cilt_analizi_v3'tür.

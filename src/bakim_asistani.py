@@ -163,7 +163,7 @@ def bakim_onerilerini_getir(
         select(CiltAnalizi).where(
             CiltAnalizi.kullanici_id == kullanici.id,
             CiltAnalizi.basarili.is_(True),
-            CiltAnalizi.model_surumu == "V3"
+            CiltAnalizi.model_surumu.in_(("V3", "V4"))
         ).order_by(
             CiltAnalizi.analiz_tarihi.desc(),
             CiltAnalizi.id.desc()

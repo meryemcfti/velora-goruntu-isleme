@@ -62,9 +62,9 @@ class CiltGelisimiApiTestleri(unittest.TestCase):
                     ids = []
 
                     for i, (deger, surum) in enumerate([
-                        (25, "V3"),
-                        (15, "V3"),
-                        (5, "V2")
+                        (25, "V4"),
+                        (15, "V4"),
+                        (5, "V3")
                     ]):
                         kayit = CiltAnalizi(
                             kullanici_id=kullanici.id,
@@ -168,7 +168,7 @@ class CiltGelisimiApiTestleri(unittest.TestCase):
                     [n["deger"] for n in r.json()["noktalar"]],
                     [5]
                 )
-                self.assertEqual(r.json()["model_surumu"], "V2")
+                self.assertEqual(r.json()["model_surumu"], "V3")
                 print("OK 7 - Grafik model uyumlulugu")
 
                 r = client.get(

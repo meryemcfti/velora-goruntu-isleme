@@ -283,7 +283,7 @@ def cilt_analiz(goruntu):
     return {
         "basarili": True,
         "mesaj": "Cilt görünümü analizi tamamlandı.",
-        "yontem": "bolgesel_cilt_analizi_v2",
+        "yontem": "bolgesel_cilt_analizi_v3",
         "kalite": kalite,
         "bolge_sayisi": len(gorunum),
         "eksik_bolgeler": eksik,
